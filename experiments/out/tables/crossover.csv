@@ -1,0 +1,35 @@
+detector,label,sizes,vs_C1,slower_below,faster_from,crossover_estimate_n,status
+iforest,OMP-2,"100k, 250k, 500k, 1M, 2M","faster, faster, faster, faster, no measurable difference",,,,no measurable difference at some sizes
+iforest,OMP-4,"100k, 250k, 500k, 1M, 2M","faster, no measurable difference, no measurable difference, faster, faster",,,,no measurable difference at some sizes
+iforest,OMP-8,"100k, 250k, 500k, 1M, 2M","faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+iforest,OMP-12,"100k, 250k, 500k, 1M, 2M","faster, no measurable difference, faster, faster, faster",,,,no measurable difference at some sizes
+kmeans,OMP-2,"100k, 250k, 500k, 1M, 2M","faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+kmeans,OMP-4,"100k, 250k, 500k, 1M, 2M","faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+kmeans,OMP-8,"100k, 250k, 500k, 1M, 2M","faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+kmeans,OMP-12,"100k, 250k, 500k, 1M, 2M","faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+kmeans,MPI-2,"100k, 250k, 500k, 1M, 2M","faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+kmeans,MPI-4,"100k, 250k, 500k, 1M, 2M","no measurable difference, faster, faster, faster, faster",,,,no measurable difference at some sizes
+kmeans,HYB-2×2,"100k, 250k, 500k, 1M, 2M","faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+kmeans,HYB-2×4,"100k, 250k, 500k, 1M, 2M","no measurable difference, faster, faster, faster, faster",,,,no measurable difference at some sizes
+kmeans,MPI-2-scatter,2M,faster,,,,"faster at every measured size (crossover, if any, below the smallest size)"
+kmeans,MPI-4-scatter,2M,faster,,,,"faster at every measured size (crossover, if any, below the smallest size)"
+mad,OMP-2,"100k, 250k, 500k, 1M, 2M","faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+mad,OMP-4,"100k, 250k, 500k, 1M, 2M","faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+mad,OMP-8,"100k, 250k, 500k, 1M, 2M","faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+mad,OMP-12,"100k, 250k, 500k, 1M, 2M","faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+mad,MPI-2,"100k, 250k, 500k, 1M, 2M","faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+mad,MPI-4,"100k, 250k, 500k, 1M, 2M","faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+mad,HYB-2×2,"100k, 250k, 500k, 1M, 2M","faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+mad,HYB-2×4,"100k, 250k, 500k, 1M, 2M","faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+mad,MPI-2-scatter,2M,faster,,,,"faster at every measured size (crossover, if any, below the smallest size)"
+mad,MPI-4-scatter,2M,faster,,,,"faster at every measured size (crossover, if any, below the smallest size)"
+zscore,OMP-2,"100k, 250k, 500k, 1M, 2M, 5M","faster, faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+zscore,OMP-4,"100k, 250k, 500k, 1M, 2M, 5M","faster, faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+zscore,OMP-8,"100k, 250k, 500k, 1M, 2M, 5M","faster, faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+zscore,OMP-12,"100k, 250k, 500k, 1M, 2M, 5M","faster, faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+zscore,MPI-2,"100k, 250k, 500k, 1M, 2M, 5M","faster, faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+zscore,MPI-4,"100k, 250k, 500k, 1M, 2M, 5M","faster, faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+zscore,HYB-2×2,"100k, 250k, 500k, 1M, 2M, 5M","no measurable difference, faster, faster, faster, faster, faster",,,,no measurable difference at some sizes
+zscore,HYB-2×4,"100k, 250k, 500k, 1M, 2M, 5M","faster, faster, faster, faster, faster, faster",,,,"faster at every measured size (crossover, if any, below the smallest size)"
+zscore,MPI-2-scatter,2M,faster,,,,"faster at every measured size (crossover, if any, below the smallest size)"
+zscore,MPI-4-scatter,2M,faster,,,,"faster at every measured size (crossover, if any, below the smallest size)"
