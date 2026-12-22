@@ -36,7 +36,7 @@ MARKER = {"PY-SEQ": "s", "C-1": "o", "OMP": "^", "MPI": "D", "HYB": "h"}        
 COLORKEY = {"PY-SEQ": "seq", "C-1": "seq", "OMP": "omp", "MPI": "mpi", "HYB": "hybrid"}
 DETECTORS = ["zscore", "mad", "kmeans", "iforest"]
 HEAD = {"weight": "bold"}                                                  # "semibold" when Inter is installed (set in _setup_font)
-SCHEDULE_CSV = "schedule_mad.csv"     # D-05.6 output contract: dataset,n,threads,schedule,repeat,total_s  (schedule: static | dynamic)
+SCHEDULE_CSV = "omp-schedule.csv"     # D-05.6 output: threads,schedule,wall_ms,min_ms,spread_pct,identical,dynamic_vs_static
 
 
 class Ctx:
@@ -112,9 +112,9 @@ def _panels(n, ctx, width=5.2, height=3.7):
     return fig, flat[:n]
 
 
-def _finish(fig, ctx, name, title, scale, bars=True):
+def _finish(fig, ctx, name, title, scale, bars=True, caption=None):
     fig.suptitle(title, color=ctx.T["fg"], fontsize=11, fontweight=HEAD["weight"], x=0.01, ha="left")
-    fig.text(0.01, 0.01, textwrap.fill(ctx.caption(scale, bars), 150), color=ctx.T["muted"], fontsize=7, va="bottom", ha="left")
+    fig.text(0.01, 0.01, textwrap.fill(caption or ctx.caption(scale, bars), 150), color=ctx.T["muted"], fontsize=7, va="bottom", ha="left")
     fig.tight_layout(rect=(0, 0.07, 1, 0.95))
     ctx.outdir.mkdir(parents=True, exist_ok=True)
     fig.savefig(ctx.outdir / name, dpi=160, facecolor=fig.get_facecolor())
@@ -362,18 +362,17 @@ def f08(ctx):
 
 # ------------------------------------------------------------------ F9: schedule(static) versus schedule(dynamic)
 def schedule_table(path: Path) -> pd.DataFrame:
+    """D-05.6 file: one summary row per (threads, schedule): wall_ms, min_ms, spread_pct (no per-run rows, so no IQR)."""
     if not path.exists():
         return pd.DataFrame()
     d = pd.read_csv(path)
-    need = {"dataset", "n", "threads", "schedule", "total_s"}
+    need = {"threads", "schedule", "wall_ms", "min_ms"}
     if not need <= set(d.columns):
-        raise ValueError(f"{path.name} must have columns {sorted(need)} (+ repeat)")
-    n = d["n"].max()
-    d = d[d["n"] == n]
-    g = d.groupby(["threads", "schedule"])["total_s"]
-    out = g.agg(med="median", q1=lambda s: np.percentile(s, 25), q3=lambda s: np.percentile(s, 75), runs="size").reset_index()
-    out["n"] = n
-    return out
+        raise ValueError(f"{path.name} must have columns {sorted(need)}")
+    out = d[["threads", "schedule", "wall_ms", "min_ms"]].copy()
+    out["wall_s"], out["min_s"] = out["wall_ms"] / 1000.0, out["min_ms"] / 1000.0
+    out["spread_pct"] = d["spread_pct"] if "spread_pct" in d.columns else np.nan
+    return out.sort_values(["schedule", "threads"]).reset_index(drop=True)
 
 
 def f09(ctx):
@@ -383,19 +382,26 @@ def f09(ctx):
     except ValueError as e:
         return _placeholder(ctx, name, title, str(e))
     if t.empty:
-        return _placeholder(ctx, name, title, f"experiments/out/{SCHEDULE_CSV} is missing. It is the output of the D-05.6 experiment, with columns "
-                            "dataset, n, threads, schedule (static or dynamic), repeat, total_s. It is not produced by the D-08 matrix.")
+        return _placeholder(ctx, name, title, f"experiments/out/{SCHEDULE_CSV} is missing. It is the output of the D-05.6 experiment "
+                            "(columns threads, schedule, wall_ms, min_ms, spread_pct). It is not produced by the D-08 matrix.")
     fig, ax = plt.subplots(figsize=(7.2, 4.4))
     fig.patch.set_facecolor(ctx.T["bg"]); _style_axes(ax, ctx.T)
     for sched, ls, mk in (("static", "-", "^"), ("dynamic", "--", "v")):
         g = t[t["schedule"] == sched].sort_values("threads")
-        ax.errorbar(g["threads"], g["med"], yerr=_err(g["med"], g["q1"], g["q3"]), color=ctx.color("OMP", 1.0 if sched == "static" else 0.55),
-                    marker=mk, linestyle=ls, capsize=2, linewidth=1.5, label=f"schedule({sched})")
+        c = ctx.color("OMP", 1.0 if sched == "static" else 0.55)
+        ax.plot(g["threads"], g["wall_s"], color=c, marker=mk, linestyle=ls, linewidth=1.5, label=f"schedule({sched}), wall time")
+        ax.plot(g["threads"], g["min_s"], color=c, marker=mk, linestyle="none", markerfacecolor="none", markersize=8, label=f"schedule({sched}), fastest run")
     ax.set_xlabel("OpenMP threads p"); ax.set_ylabel("Time (s)"); ax.set_ylim(bottom=0)
     ax.set_xticks(sorted(t["threads"].unique())); ax.legend(fontsize=8, frameon=False, labelcolor=ctx.T["fg"])
     _phys_line(ax, ctx)
-    ctx.runs = (int(t["runs"].min()), int(t["runs"].max()))
-    return _finish(fig, ctx, name, f"{title} (n = {fmt_n(t['n'].iloc[0])})", "linear axes; data from the D-05.6 experiment")
+    sp = t["spread_pct"].dropna()
+    m = ctx.machine
+    mach = (f"{m.get('processor', 'machine n/a')}, {m.get('logical_cores', '?')} logical / {m.get('physical_cores', '?')} physical cores"
+            if m else "machine record missing")
+    cap = (f"Machine: {mach}. Window w={ctx.w}, stride s={ctx.s0}. Data: D-05.6 experiment, one summary row per setting "
+           f"(wall time and fastest run; run-to-run spread {sp.min():.1f} to {sp.max():.1f}%), so no interquartile range. Scale: linear axes."
+           if len(sp) else "Data: D-05.6 experiment, one summary row per setting. Scale: linear axes.")
+    return _finish(fig, ctx, name, title, "linear axes", caption=cap)
 
 
 # ------------------------------------------------------------------ F10: F1 per mode
