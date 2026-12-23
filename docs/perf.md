@@ -11,94 +11,11 @@ Window w=256, stride s=1 (second stride on one size where listed). Per cell: 1 w
 
 ## Coverage
 
-3 of 191 cells have at least 5 timed runs. Missing cells and the reason:
+194 of 299 cells have at least 5 timed runs. Missing cells and the reason:
 
 | dataset | detector | label | s | ok_runs | reason |
 |---|---|---|---|---|---|
-| syn_1M | zscore | PY-SEQ | 1 | 0 | not run yet |
-| syn_1M | zscore | OMP-4 | 1 | 0 | not run yet |
-| syn_1M | zscore | OMP-8 | 1 | 0 | not run yet |
-| syn_1M | zscore | OMP-12 | 1 | 0 | not run yet |
-| syn_1M | zscore | MPI-4 | 1 | 0 | not run yet |
-| syn_1M | zscore | HYB-2x2 | 1 | 0 | not run yet |
-| syn_1M | zscore | HYB-2x4 | 1 | 0 | not run yet |
-| syn_1M | mad | C-1 | 1 | 0 | not run yet |
-| syn_1M | mad | PY-SEQ | 1 | 0 | not run yet |
-| syn_1M | mad | OMP-2 | 1 | 0 | not run yet |
-| syn_1M | mad | OMP-4 | 1 | 0 | not run yet |
-| syn_1M | mad | OMP-8 | 1 | 0 | not run yet |
-| syn_1M | mad | OMP-12 | 1 | 0 | not run yet |
-| syn_1M | mad | MPI-2 | 1 | 0 | not run yet |
-| syn_1M | mad | MPI-4 | 1 | 0 | not run yet |
-| syn_1M | mad | HYB-2x2 | 1 | 0 | not run yet |
-| syn_1M | mad | HYB-2x4 | 1 | 0 | not run yet |
-| syn_1M | kmeans | C-1 | 1 | 0 | not run yet |
-| syn_1M | kmeans | PY-SEQ | 1 | 0 | not run yet |
-| syn_1M | kmeans | OMP-2 | 1 | 0 | not run yet |
-| syn_1M | kmeans | OMP-4 | 1 | 0 | not run yet |
-| syn_1M | kmeans | OMP-8 | 1 | 0 | not run yet |
-| syn_1M | kmeans | OMP-12 | 1 | 0 | not run yet |
-| syn_1M | kmeans | MPI-2 | 1 | 0 | not run yet |
-| syn_1M | kmeans | MPI-4 | 1 | 0 | not run yet |
-| syn_1M | kmeans | HYB-2x2 | 1 | 0 | not run yet |
-| syn_1M | kmeans | HYB-2x4 | 1 | 0 | not run yet |
-| syn_1M | iforest | C-1 | 1 | 0 | not run yet |
-| syn_1M | iforest | PY-SEQ | 1 | 0 | not run yet |
-| syn_1M | iforest | OMP-2 | 1 | 0 | not run yet |
-| syn_1M | iforest | OMP-4 | 1 | 0 | not run yet |
-| syn_1M | iforest | OMP-8 | 1 | 0 | not run yet |
-| syn_1M | iforest | OMP-12 | 1 | 0 | not run yet |
-| syn_2M | zscore | C-1 | 1 | 0 | not run yet |
-| syn_2M | zscore | PY-SEQ | 1 | 0 | not run yet |
-| syn_2M | zscore | OMP-2 | 1 | 0 | not run yet |
-| syn_2M | zscore | OMP-4 | 1 | 0 | not run yet |
-| syn_2M | zscore | OMP-8 | 1 | 0 | not run yet |
-| syn_2M | zscore | OMP-12 | 1 | 0 | not run yet |
-| syn_2M | zscore | MPI-2 | 1 | 0 | not run yet |
-| syn_2M | zscore | MPI-2-scatter | 1 | 0 | not run yet |
-| syn_2M | zscore | MPI-4 | 1 | 0 | not run yet |
-| syn_2M | zscore | MPI-4-scatter | 1 | 0 | not run yet |
-| syn_2M | zscore | HYB-2x2 | 1 | 0 | not run yet |
-| syn_2M | zscore | HYB-2x4 | 1 | 0 | not run yet |
-| syn_2M | mad | C-1 | 1 | 0 | not run yet |
-| syn_2M | mad | OMP-2 | 1 | 0 | not run yet |
-| syn_2M | mad | OMP-4 | 1 | 0 | not run yet |
-| syn_2M | mad | OMP-8 | 1 | 0 | not run yet |
-| syn_2M | mad | OMP-12 | 1 | 0 | not run yet |
-| syn_2M | mad | MPI-2 | 1 | 0 | not run yet |
-| syn_2M | mad | MPI-2-scatter | 1 | 0 | not run yet |
-| syn_2M | mad | MPI-4 | 1 | 0 | not run yet |
-| syn_2M | mad | MPI-4-scatter | 1 | 0 | not run yet |
-| syn_2M | mad | HYB-2x2 | 1 | 0 | not run yet |
-| syn_2M | mad | HYB-2x4 | 1 | 0 | not run yet |
-| syn_2M | kmeans | C-1 | 1 | 0 | not run yet |
-| syn_2M | kmeans | PY-SEQ | 1 | 0 | not run yet |
-| syn_2M | kmeans | OMP-2 | 1 | 0 | not run yet |
-| syn_2M | kmeans | OMP-4 | 1 | 0 | not run yet |
-| syn_2M | kmeans | OMP-8 | 1 | 0 | not run yet |
-| syn_2M | kmeans | OMP-12 | 1 | 0 | not run yet |
-| syn_2M | kmeans | MPI-2 | 1 | 0 | not run yet |
-| syn_2M | kmeans | MPI-2-scatter | 1 | 0 | not run yet |
-| syn_2M | kmeans | MPI-4 | 1 | 0 | not run yet |
-| syn_2M | kmeans | MPI-4-scatter | 1 | 0 | not run yet |
-| syn_2M | kmeans | HYB-2x2 | 1 | 0 | not run yet |
-| syn_2M | kmeans | HYB-2x4 | 1 | 0 | not run yet |
-| syn_2M | iforest | C-1 | 1 | 0 | not run yet |
-| syn_2M | iforest | PY-SEQ | 1 | 0 | not run yet |
-| syn_2M | iforest | OMP-2 | 1 | 0 | not run yet |
-| syn_2M | iforest | OMP-4 | 1 | 0 | not run yet |
-| syn_2M | iforest | OMP-8 | 1 | 0 | not run yet |
-| syn_2M | iforest | OMP-12 | 1 | 0 | not run yet |
-| syn_5M | zscore | C-1 | 1 | 0 | not run yet |
-| syn_5M | zscore | OMP-2 | 1 | 0 | not run yet |
-| syn_5M | zscore | OMP-4 | 1 | 0 | not run yet |
-| syn_5M | zscore | OMP-8 | 1 | 0 | not run yet |
-| syn_5M | zscore | OMP-12 | 1 | 0 | not run yet |
-| syn_5M | zscore | MPI-2 | 1 | 0 | not run yet |
-| syn_5M | zscore | MPI-4 | 1 | 0 | not run yet |
-| syn_5M | zscore | HYB-2x2 | 1 | 0 | not run yet |
-| syn_5M | zscore | HYB-2x4 | 1 | 0 | not run yet |
-| syn_5M | mad | C-1 | 1 | 0 | not run yet |
+| syn_5M | mad | C-1 | 1 | 0 | incomplete: 0 of 5 timed runs (campaign interrupted?) |
 | syn_5M | mad | OMP-2 | 1 | 0 | not run yet |
 | syn_5M | mad | OMP-4 | 1 | 0 | not run yet |
 | syn_5M | mad | OMP-8 | 1 | 0 | not run yet |
@@ -204,19 +121,89 @@ Window w=256, stride s=1 (second stride on one size where listed). Per cell: 1 w
 | syn_5M | kmeans | HYB-2x2 | 16 | 0 | not run yet |
 | syn_5M | kmeans | HYB-2x4 | 16 | 0 | not run yet |
 
-Rows by status: ok 15, warmup 3. Failed and superseded runs are never deleted.
+Rows by status: ok 970, warmup 195. Failed and superseded runs are never deleted.
 
 ## zscore: median seconds (size x mode)
 
-| dataset | C-1 | OMP-2 | MPI-2 |
-|---|---|---|---|
-| syn_1M | 0.365 | 0.241 | 0.174 |
+| dataset | PY-SEQ | C-1 | OMP-2 | OMP-4 | OMP-8 | OMP-12 | MPI-2 | MPI-4 | HYB-2x2 | HYB-2x4 | MPI-2-scatter | MPI-4-scatter |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| syn_100k | 0.316 | 0.046 | 0.028 | 0.023 | 0.017 | 0.012 | 0.033 | 0.026 | 0.039 | 0.018 |  |  |
+| syn_250k | 0.860 | 0.208 | 0.106 | 0.062 | 0.058 | 0.062 | 0.068 | 0.044 | 0.044 | 0.032 |  |  |
+| syn_500k | 1.445 | 0.279 | 0.093 | 0.059 | 0.035 | 0.034 | 0.090 | 0.065 | 0.059 | 0.094 |  |  |
+| syn_1M | 2.335 | 0.335 | 0.177 | 0.108 | 0.063 | 0.052 | 0.177 | 0.103 | 0.100 | 0.067 |  |  |
+| syn_2M | 3.916 | 0.957 | 0.454 | 0.266 | 0.140 | 0.095 | 0.332 | 0.181 | 0.180 | 0.125 | 0.335 | 0.176 |
+| syn_5M |  | 2.314 | 1.129 | 0.604 | 0.334 | 0.229 | 0.818 | 0.441 | 0.437 | 0.285 |  |  |
 
 zscore: speedup versus C-1 (T1 / Tp)
 
-| dataset | C-1 | OMP-2 | MPI-2 |
-|---|---|---|---|
-| syn_1M | 1.00 | 1.51 | 2.10 |
+| dataset | C-1 | OMP-2 | OMP-4 | OMP-8 | OMP-12 | MPI-2 | MPI-4 | HYB-2x2 | HYB-2x4 | MPI-2-scatter | MPI-4-scatter |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| syn_100k | 1.00 | 1.62 | 1.99 | 2.68 | 3.97 | 1.40 | 1.72 | 1.17 | 2.53 |  |  |
+| syn_250k | 1.00 | 1.96 | 3.36 | 3.56 | 3.34 | 3.07 | 4.74 | 4.69 | 6.59 |  |  |
+| syn_500k | 1.00 | 3.01 | 4.77 | 8.07 | 8.18 | 3.10 | 4.30 | 4.71 | 2.96 |  |  |
+| syn_1M | 1.00 | 1.89 | 3.11 | 5.28 | 6.47 | 1.89 | 3.24 | 3.36 | 4.96 |  |  |
+| syn_2M | 1.00 | 2.11 | 3.60 | 6.85 | 10.03 | 2.88 | 5.29 | 5.33 | 7.64 | 2.86 | 5.45 |
+| syn_5M | 1.00 | 2.05 | 3.83 | 6.93 | 10.09 | 2.83 | 5.25 | 5.30 | 8.13 |  |  |
+
+## mad: median seconds (size x mode)
+
+| dataset | PY-SEQ | C-1 | OMP-2 | OMP-4 | OMP-8 | OMP-12 | MPI-2 | MPI-4 | HYB-2x2 | HYB-2x4 | MPI-2-scatter | MPI-4-scatter |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| syn_100k | 1.384 | 0.939 | 0.365 | 0.207 | 0.114 | 0.128 | 0.460 | 0.249 | 0.281 | 0.129 |  |  |
+| syn_250k | 2.047 | 1.679 | 0.808 | 0.463 | 0.266 | 0.184 | 0.792 | 0.416 | 0.411 | 0.264 |  |  |
+| syn_500k | 3.955 | 3.194 | 1.653 | 0.853 | 0.442 | 0.343 | 1.199 | 0.664 | 0.644 | 0.404 |  |  |
+| syn_1M | 7.884 | 5.559 | 2.847 | 1.649 | 0.845 | 0.628 | 2.765 | 1.431 | 1.315 | 0.938 |  |  |
+| syn_2M |  | 12.473 | 6.163 | 3.222 | 1.724 | 1.182 | 5.240 | 2.551 | 2.543 | 1.531 | 5.193 | 2.506 |
+
+mad: speedup versus C-1 (T1 / Tp)
+
+| dataset | C-1 | OMP-2 | OMP-4 | OMP-8 | OMP-12 | MPI-2 | MPI-4 | HYB-2x2 | HYB-2x4 | MPI-2-scatter | MPI-4-scatter |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| syn_100k | 1.00 | 2.57 | 4.55 | 8.22 | 7.34 | 2.04 | 3.77 | 3.34 | 7.26 |  |  |
+| syn_250k | 1.00 | 2.08 | 3.62 | 6.32 | 9.10 | 2.12 | 4.03 | 4.09 | 6.35 |  |  |
+| syn_500k | 1.00 | 1.93 | 3.75 | 7.22 | 9.31 | 2.66 | 4.81 | 4.96 | 7.90 |  |  |
+| syn_1M | 1.00 | 1.95 | 3.37 | 6.58 | 8.86 | 2.01 | 3.89 | 4.23 | 5.92 |  |  |
+| syn_2M | 1.00 | 2.02 | 3.87 | 7.24 | 10.55 | 2.38 | 4.89 | 4.91 | 8.15 | 2.40 | 4.98 |
+
+## kmeans: median seconds (size x mode)
+
+| dataset | PY-SEQ | C-1 | OMP-2 | OMP-4 | OMP-8 | OMP-12 | MPI-2 | MPI-4 | HYB-2x2 | HYB-2x4 | MPI-2-scatter | MPI-4-scatter |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| syn_100k | 0.509 | 0.052 | 0.028 | 0.016 | 0.014 | 0.012 | 0.040 | 0.027 | 0.026 | 0.043 |  |  |
+| syn_250k | 0.624 | 0.113 | 0.058 | 0.032 | 0.030 | 0.025 | 0.063 | 0.038 | 0.035 | 0.034 |  |  |
+| syn_500k | 1.283 | 0.268 | 0.142 | 0.072 | 0.038 | 0.029 | 0.088 | 0.051 | 0.054 | 0.037 |  |  |
+| syn_1M | 2.931 | 0.509 | 0.238 | 0.136 | 0.073 | 0.056 | 0.185 | 0.102 | 0.108 | 0.070 |  |  |
+| syn_2M | 5.418 | 0.948 | 0.512 | 0.269 | 0.145 | 0.100 | 0.340 | 0.193 | 0.192 | 0.130 | 0.359 | 0.192 |
+
+kmeans: speedup versus C-1 (T1 / Tp)
+
+| dataset | C-1 | OMP-2 | OMP-4 | OMP-8 | OMP-12 | MPI-2 | MPI-4 | HYB-2x2 | HYB-2x4 | MPI-2-scatter | MPI-4-scatter |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| syn_100k | 1.00 | 1.83 | 3.18 | 3.80 | 4.37 | 1.31 | 1.92 | 2.04 | 1.21 |  |  |
+| syn_250k | 1.00 | 1.96 | 3.55 | 3.74 | 4.52 | 1.78 | 3.01 | 3.24 | 3.37 |  |  |
+| syn_500k | 1.00 | 1.89 | 3.71 | 6.95 | 9.36 | 3.04 | 5.24 | 4.95 | 7.26 |  |  |
+| syn_1M | 1.00 | 2.14 | 3.75 | 6.94 | 9.09 | 2.76 | 5.00 | 4.72 | 7.26 |  |  |
+| syn_2M | 1.00 | 1.85 | 3.53 | 6.54 | 9.49 | 2.79 | 4.92 | 4.94 | 7.31 | 2.64 | 4.95 |
+
+## iforest: median seconds (size x mode)
+
+| dataset | PY-SEQ | C-1 | OMP-2 | OMP-4 | OMP-8 | OMP-12 |
+|---|---|---|---|---|---|---|
+| syn_100k | 0.947 | 0.763 | 0.653 | 0.613 | 0.604 | 0.609 |
+| syn_250k | 1.968 | 1.070 | 0.888 | 0.908 | 0.853 | 0.992 |
+| syn_500k | 2.781 | 1.758 | 1.586 | 1.543 | 1.579 | 1.563 |
+| syn_1M | 5.632 | 3.493 | 3.299 | 3.284 | 3.270 | 3.191 |
+| syn_2M | 10.504 | 6.937 | 6.272 | 5.716 | 5.912 | 6.078 |
+
+iforest: speedup versus C-1 (T1 / Tp)
+
+| dataset | C-1 | OMP-2 | OMP-4 | OMP-8 | OMP-12 |
+|---|---|---|---|---|---|
+| syn_100k | 1.00 | 1.17 | 1.24 | 1.26 | 1.25 |
+| syn_250k | 1.00 | 1.21 | 1.18 | 1.26 | 1.08 |
+| syn_500k | 1.00 | 1.11 | 1.14 | 1.11 | 1.12 |
+| syn_1M | 1.00 | 1.06 | 1.06 | 1.07 | 1.09 |
+| syn_2M | 1.00 | 1.11 | 1.21 | 1.17 | 1.14 |
 
 ## Spread: cells above 10% coefficient of variation
 
@@ -224,12 +211,93 @@ These cells should be rerun (`python experiments/run_matrix.py --rerun-noisy`):
 
 | dataset | detector | label | s | runs | median_s | cv_pct | min_s | max_s |
 |---|---|---|---|---|---|---|---|---|
-| syn_1M | zscore | C-1 | 1 | 5 | 0.365 | 29.962 | 0.331 | 0.623 |
-| syn_1M | zscore | OMP-2 | 1 | 5 | 0.241 | 24.278 | 0.167 | 0.312 |
+| syn_250k | iforest | PY-SEQ | 1 | 5 | 1.968 | 10.745 | 1.696 | 2.132 |
+| syn_250k | iforest | C-1 | 1 | 5 | 1.070 | 18.427 | 0.811 | 1.304 |
+| syn_250k | iforest | OMP-2 | 1 | 5 | 0.888 | 18.230 | 0.686 | 1.091 |
+| syn_250k | iforest | OMP-4 | 1 | 5 | 0.908 | 18.244 | 0.738 | 1.087 |
+| syn_250k | iforest | OMP-8 | 1 | 5 | 0.853 | 22.052 | 0.692 | 1.219 |
+| syn_250k | iforest | OMP-12 | 1 | 5 | 0.992 | 10.001 | 0.953 | 1.198 |
+| syn_500k | iforest | C-1 | 1 | 5 | 1.758 | 13.112 | 1.515 | 2.081 |
+| syn_500k | iforest | OMP-4 | 1 | 5 | 1.543 | 11.674 | 1.522 | 1.971 |
+| syn_1M | iforest | C-1 | 1 | 5 | 3.493 | 12.007 | 2.696 | 3.734 |
+| syn_1M | iforest | OMP-4 | 1 | 5 | 3.284 | 11.566 | 2.505 | 3.385 |
+| syn_100k | kmeans | PY-SEQ | 1 | 5 | 0.509 | 20.415 | 0.332 | 0.583 |
+| syn_100k | kmeans | C-1 | 1 | 5 | 0.052 | 11.742 | 0.047 | 0.063 |
+| syn_100k | kmeans | OMP-2 | 1 | 5 | 0.028 | 20.653 | 0.025 | 0.040 |
+| syn_100k | kmeans | OMP-4 | 1 | 5 | 0.016 | 13.952 | 0.016 | 0.022 |
+| syn_100k | kmeans | OMP-8 | 1 | 5 | 0.014 | 98.520 | 0.011 | 0.070 |
+| syn_100k | kmeans | MPI-2 | 1 | 5 | 0.040 | 80.587 | 0.031 | 0.137 |
+| syn_100k | kmeans | MPI-4 | 1 | 5 | 0.027 | 85.486 | 0.023 | 0.140 |
+| syn_100k | kmeans | HYB-2x2 | 1 | 5 | 0.026 | 15.162 | 0.021 | 0.032 |
+| syn_100k | kmeans | HYB-2x4 | 1 | 5 | 0.043 | 48.908 | 0.018 | 0.060 |
+| syn_250k | kmeans | PY-SEQ | 1 | 5 | 0.624 | 14.564 | 0.604 | 0.836 |
+| syn_250k | kmeans | OMP-12 | 1 | 5 | 0.025 | 10.599 | 0.022 | 0.029 |
+| syn_500k | kmeans | OMP-8 | 1 | 5 | 0.038 | 12.178 | 0.037 | 0.049 |
+| syn_1M | kmeans | OMP-2 | 1 | 5 | 0.238 | 10.910 | 0.215 | 0.275 |
+| syn_1M | kmeans | OMP-8 | 1 | 5 | 0.073 | 11.636 | 0.073 | 0.094 |
+| syn_1M | kmeans | MPI-4 | 1 | 5 | 0.102 | 10.117 | 0.099 | 0.123 |
+| syn_2M | kmeans | C-1 | 1 | 5 | 0.948 | 10.147 | 0.849 | 1.091 |
+| syn_100k | mad | OMP-2 | 1 | 5 | 0.365 | 24.594 | 0.331 | 0.556 |
+| syn_100k | mad | OMP-4 | 1 | 5 | 0.207 | 29.825 | 0.174 | 0.339 |
+| syn_100k | mad | OMP-8 | 1 | 5 | 0.114 | 18.023 | 0.108 | 0.162 |
+| syn_100k | mad | OMP-12 | 1 | 5 | 0.128 | 29.643 | 0.095 | 0.204 |
+| syn_100k | mad | MPI-2 | 1 | 5 | 0.460 | 25.165 | 0.346 | 0.645 |
+| syn_100k | mad | MPI-4 | 1 | 5 | 0.249 | 23.139 | 0.205 | 0.363 |
+| syn_100k | mad | HYB-2x2 | 1 | 5 | 0.281 | 27.595 | 0.197 | 0.384 |
+| syn_500k | mad | OMP-2 | 1 | 5 | 1.653 | 10.505 | 1.520 | 1.979 |
+| syn_500k | mad | OMP-4 | 1 | 5 | 0.853 | 19.109 | 0.837 | 1.246 |
+| syn_500k | mad | OMP-8 | 1 | 5 | 0.442 | 19.715 | 0.434 | 0.661 |
+| syn_500k | mad | OMP-12 | 1 | 5 | 0.343 | 19.504 | 0.293 | 0.458 |
+| syn_500k | mad | MPI-2 | 1 | 5 | 1.199 | 22.958 | 1.143 | 1.872 |
+| syn_500k | mad | MPI-4 | 1 | 5 | 0.664 | 30.166 | 0.621 | 1.174 |
+| syn_500k | mad | HYB-2x2 | 1 | 5 | 0.644 | 38.312 | 0.626 | 1.352 |
+| syn_500k | mad | HYB-2x4 | 1 | 5 | 0.404 | 27.542 | 0.394 | 0.686 |
+| syn_1M | mad | PY-SEQ | 1 | 5 | 7.884 | 10.922 | 6.670 | 8.345 |
+| syn_1M | mad | C-1 | 1 | 5 | 5.559 | 16.853 | 5.137 | 7.444 |
+| syn_1M | mad | OMP-2 | 1 | 5 | 2.847 | 11.584 | 2.432 | 3.200 |
+| syn_1M | mad | OMP-4 | 1 | 5 | 1.649 | 13.576 | 1.268 | 1.713 |
+| syn_1M | mad | OMP-8 | 1 | 5 | 0.845 | 15.161 | 0.753 | 1.086 |
+| syn_1M | mad | OMP-12 | 1 | 5 | 0.628 | 14.631 | 0.601 | 0.844 |
+| syn_1M | mad | MPI-4 | 1 | 5 | 1.431 | 18.513 | 1.233 | 1.843 |
+| syn_1M | mad | HYB-2x2 | 1 | 5 | 1.315 | 23.043 | 1.254 | 1.990 |
+| syn_1M | mad | HYB-2x4 | 1 | 5 | 0.938 | 22.030 | 0.784 | 1.299 |
+| syn_100k | zscore | PY-SEQ | 1 | 5 | 0.316 | 32.849 | 0.186 | 0.392 |
+| syn_100k | zscore | C-1 | 1 | 5 | 0.046 | 12.513 | 0.045 | 0.059 |
+| syn_100k | zscore | OMP-2 | 1 | 5 | 0.028 | 12.165 | 0.024 | 0.032 |
+| syn_100k | zscore | OMP-4 | 1 | 5 | 0.023 | 21.719 | 0.017 | 0.031 |
+| syn_100k | zscore | OMP-8 | 1 | 5 | 0.017 | 60.642 | 0.010 | 0.045 |
+| syn_100k | zscore | OMP-12 | 1 | 5 | 0.012 | 41.390 | 0.010 | 0.023 |
+| syn_100k | zscore | MPI-2 | 1 | 5 | 0.033 | 16.875 | 0.030 | 0.044 |
+| syn_100k | zscore | MPI-4 | 1 | 5 | 0.026 | 19.158 | 0.025 | 0.037 |
+| syn_100k | zscore | HYB-2x2 | 1 | 5 | 0.039 | 49.378 | 0.021 | 0.075 |
+| syn_100k | zscore | HYB-2x4 | 1 | 5 | 0.018 | 20.511 | 0.016 | 0.026 |
+| syn_250k | zscore | OMP-2 | 1 | 5 | 0.106 | 28.506 | 0.104 | 0.183 |
+| syn_250k | zscore | OMP-12 | 1 | 5 | 0.062 | 41.006 | 0.057 | 0.129 |
+| syn_250k | zscore | HYB-2x2 | 1 | 5 | 0.044 | 11.232 | 0.038 | 0.051 |
+| syn_500k | zscore | PY-SEQ | 1 | 5 | 1.445 | 18.470 | 0.993 | 1.471 |
+| syn_500k | zscore | C-1 | 1 | 5 | 0.279 | 29.426 | 0.167 | 0.314 |
+| syn_500k | zscore | OMP-2 | 1 | 5 | 0.093 | 25.576 | 0.086 | 0.151 |
+| syn_500k | zscore | OMP-4 | 1 | 5 | 0.059 | 39.142 | 0.049 | 0.116 |
+| syn_500k | zscore | OMP-8 | 1 | 5 | 0.035 | 30.835 | 0.033 | 0.061 |
+| syn_500k | zscore | OMP-12 | 1 | 5 | 0.034 | 61.866 | 0.024 | 0.086 |
+| syn_500k | zscore | MPI-2 | 1 | 5 | 0.090 | 18.361 | 0.089 | 0.131 |
+| syn_500k | zscore | MPI-4 | 1 | 5 | 0.065 | 17.806 | 0.053 | 0.085 |
+| syn_500k | zscore | HYB-2x2 | 1 | 5 | 0.059 | 37.319 | 0.054 | 0.116 |
+| syn_500k | zscore | HYB-2x4 | 1 | 5 | 0.094 | 49.567 | 0.040 | 0.138 |
+| syn_1M | zscore | PY-SEQ | 1 | 5 | 2.335 | 11.803 | 2.148 | 2.819 |
+| syn_1M | zscore | C-1 | 1 | 5 | 0.335 | 11.869 | 0.321 | 0.421 |
+| syn_1M | zscore | OMP-2 | 1 | 5 | 0.177 | 19.108 | 0.175 | 0.254 |
+| syn_1M | zscore | OMP-4 | 1 | 5 | 0.108 | 30.226 | 0.098 | 0.190 |
+| syn_1M | zscore | OMP-8 | 1 | 5 | 0.063 | 42.219 | 0.062 | 0.135 |
+| syn_1M | zscore | OMP-12 | 1 | 5 | 0.052 | 45.508 | 0.044 | 0.110 |
+| syn_1M | zscore | MPI-2 | 1 | 5 | 0.177 | 15.968 | 0.169 | 0.241 |
+| syn_1M | zscore | HYB-2x2 | 1 | 5 | 0.100 | 23.365 | 0.089 | 0.149 |
+| syn_1M | zscore | HYB-2x4 | 1 | 5 | 0.067 | 30.281 | 0.066 | 0.120 |
+| syn_2M | zscore | OMP-2 | 1 | 5 | 0.454 | 10.126 | 0.431 | 0.531 |
 
 ## Equivalence with C-1
 
-2 of 2 OMP/MPI/HYB cells of the deterministic kernels are identical to C-1 in every timed run.
+134 of 134 OMP/MPI/HYB cells of the deterministic kernels are identical to C-1 in every timed run.
 
 ## Drift of the repeated C-1 runs
 
@@ -237,4 +305,24 @@ Trend of the timed C-1 runs of each block, as % of their median (flag above 5%: 
 
 | dataset | detector | w | s | runs | drift_pct | flag |
 |---|---|---|---|---|---|---|
-| syn_1M | zscore | 256 | 1 | 5 | -52.3 | no |
+| syn_100k | iforest | 256 | 1 | 5 | -16.0 | no |
+| syn_100k | kmeans | 256 | 1 | 5 | 5.5 | yes |
+| syn_100k | mad | 256 | 1 | 5 | 4.0 | no |
+| syn_100k | zscore | 256 | 1 | 5 | 18.6 | yes |
+| syn_1M | iforest | 256 | 1 | 5 | -17.3 | no |
+| syn_1M | kmeans | 256 | 1 | 5 | 3.5 | no |
+| syn_1M | mad | 256 | 1 | 5 | 34.8 | yes |
+| syn_1M | zscore | 256 | 1 | 5 | -15.6 | no |
+| syn_250k | iforest | 256 | 1 | 5 | -20.4 | no |
+| syn_250k | kmeans | 256 | 1 | 5 | 4.4 | no |
+| syn_250k | mad | 256 | 1 | 5 | 2.8 | no |
+| syn_250k | zscore | 256 | 1 | 5 | 2.2 | no |
+| syn_2M | iforest | 256 | 1 | 5 | 16.0 | yes |
+| syn_2M | kmeans | 256 | 1 | 5 | 23.6 | yes |
+| syn_2M | mad | 256 | 1 | 5 | -3.1 | no |
+| syn_2M | zscore | 256 | 1 | 5 | -5.6 | no |
+| syn_500k | iforest | 256 | 1 | 5 | 25.7 | yes |
+| syn_500k | kmeans | 256 | 1 | 5 | -1.9 | no |
+| syn_500k | mad | 256 | 1 | 5 | -8.4 | no |
+| syn_500k | zscore | 256 | 1 | 5 | -39.0 | no |
+| syn_5M | zscore | 256 | 1 | 5 | -2.6 | no |
