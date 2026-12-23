@@ -10,7 +10,10 @@
 - H3 (size below which parallel is slower): inconclusive; no size under 100k was measured.
 - H4 (MPI does not beat OpenMP on one machine): rejected for MPI, supported for the hybrid half.
 
-# D-08 
+## D-09
+- D-09: indicators, ten figures from results.csv, interpretation of H1 to H4
+
+## D-08
 - D-08: benchmark campaign (matrix, protocol, raw results.csv, machine.json, summary tables)
 
 ## D-07
@@ -36,9 +39,3 @@
 ## D-01
 - D-01: project sheet, repo scaffold, hello DLL and hello MPI checks passing
 - Added `experiments/cpu_info.py` and `tests/python/test_cores.py` to record logical vs physical cores.
-
-## D-06
-- D-06: MPI file and scatter drivers with overlap rule, hybrid runs, output identical to C-1
-
-## D-07
-- D-07: live dashboard (FastAPI SSE + vanilla JS): thread lanes, core load, throughput, race view; overhead < 2%

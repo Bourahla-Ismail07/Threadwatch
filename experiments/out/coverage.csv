@@ -1,91 +1,199 @@
 dataset,detector,label,w,s,ok_runs,required,superseded_runs,complete,reason
+syn_100k,zscore,C-1,256,1,5,5,0,True,
+syn_100k,zscore,PY-SEQ,256,1,5,5,0,True,
+syn_100k,zscore,OMP-2,256,1,5,5,0,True,
+syn_100k,zscore,OMP-4,256,1,5,5,0,True,
+syn_100k,zscore,OMP-8,256,1,5,5,0,True,
+syn_100k,zscore,OMP-12,256,1,5,5,0,True,
+syn_100k,zscore,MPI-2,256,1,5,5,0,True,
+syn_100k,zscore,MPI-4,256,1,5,5,0,True,
+syn_100k,zscore,HYB-2x2,256,1,5,5,0,True,
+syn_100k,zscore,HYB-2x4,256,1,5,5,0,True,
+syn_100k,mad,C-1,256,1,5,5,0,True,
+syn_100k,mad,PY-SEQ,256,1,5,5,0,True,
+syn_100k,mad,OMP-2,256,1,5,5,0,True,
+syn_100k,mad,OMP-4,256,1,5,5,0,True,
+syn_100k,mad,OMP-8,256,1,5,5,0,True,
+syn_100k,mad,OMP-12,256,1,5,5,0,True,
+syn_100k,mad,MPI-2,256,1,5,5,0,True,
+syn_100k,mad,MPI-4,256,1,5,5,0,True,
+syn_100k,mad,HYB-2x2,256,1,5,5,0,True,
+syn_100k,mad,HYB-2x4,256,1,5,5,0,True,
+syn_100k,kmeans,C-1,256,1,5,5,0,True,
+syn_100k,kmeans,PY-SEQ,256,1,5,5,0,True,
+syn_100k,kmeans,OMP-2,256,1,5,5,0,True,
+syn_100k,kmeans,OMP-4,256,1,5,5,0,True,
+syn_100k,kmeans,OMP-8,256,1,5,5,0,True,
+syn_100k,kmeans,OMP-12,256,1,5,5,0,True,
+syn_100k,kmeans,MPI-2,256,1,5,5,0,True,
+syn_100k,kmeans,MPI-4,256,1,5,5,0,True,
+syn_100k,kmeans,HYB-2x2,256,1,5,5,0,True,
+syn_100k,kmeans,HYB-2x4,256,1,5,5,0,True,
+syn_100k,iforest,C-1,256,1,5,5,0,True,
+syn_100k,iforest,PY-SEQ,256,1,5,5,0,True,
+syn_100k,iforest,OMP-2,256,1,5,5,0,True,
+syn_100k,iforest,OMP-4,256,1,5,5,0,True,
+syn_100k,iforest,OMP-8,256,1,5,5,0,True,
+syn_100k,iforest,OMP-12,256,1,5,5,0,True,
+syn_250k,zscore,C-1,256,1,5,5,0,True,
+syn_250k,zscore,PY-SEQ,256,1,5,5,0,True,
+syn_250k,zscore,OMP-2,256,1,5,5,0,True,
+syn_250k,zscore,OMP-4,256,1,5,5,0,True,
+syn_250k,zscore,OMP-8,256,1,5,5,0,True,
+syn_250k,zscore,OMP-12,256,1,5,5,0,True,
+syn_250k,zscore,MPI-2,256,1,5,5,0,True,
+syn_250k,zscore,MPI-4,256,1,5,5,0,True,
+syn_250k,zscore,HYB-2x2,256,1,5,5,0,True,
+syn_250k,zscore,HYB-2x4,256,1,5,5,0,True,
+syn_250k,mad,C-1,256,1,5,5,0,True,
+syn_250k,mad,PY-SEQ,256,1,5,5,0,True,
+syn_250k,mad,OMP-2,256,1,5,5,0,True,
+syn_250k,mad,OMP-4,256,1,5,5,0,True,
+syn_250k,mad,OMP-8,256,1,5,5,0,True,
+syn_250k,mad,OMP-12,256,1,5,5,0,True,
+syn_250k,mad,MPI-2,256,1,5,5,0,True,
+syn_250k,mad,MPI-4,256,1,5,5,0,True,
+syn_250k,mad,HYB-2x2,256,1,5,5,0,True,
+syn_250k,mad,HYB-2x4,256,1,5,5,0,True,
+syn_250k,kmeans,C-1,256,1,5,5,0,True,
+syn_250k,kmeans,PY-SEQ,256,1,5,5,0,True,
+syn_250k,kmeans,OMP-2,256,1,5,5,0,True,
+syn_250k,kmeans,OMP-4,256,1,5,5,0,True,
+syn_250k,kmeans,OMP-8,256,1,5,5,0,True,
+syn_250k,kmeans,OMP-12,256,1,5,5,0,True,
+syn_250k,kmeans,MPI-2,256,1,5,5,0,True,
+syn_250k,kmeans,MPI-4,256,1,5,5,0,True,
+syn_250k,kmeans,HYB-2x2,256,1,5,5,0,True,
+syn_250k,kmeans,HYB-2x4,256,1,5,5,0,True,
+syn_250k,iforest,C-1,256,1,5,5,0,True,
+syn_250k,iforest,PY-SEQ,256,1,5,5,0,True,
+syn_250k,iforest,OMP-2,256,1,5,5,0,True,
+syn_250k,iforest,OMP-4,256,1,5,5,0,True,
+syn_250k,iforest,OMP-8,256,1,5,5,0,True,
+syn_250k,iforest,OMP-12,256,1,5,5,0,True,
+syn_500k,zscore,C-1,256,1,5,5,0,True,
+syn_500k,zscore,PY-SEQ,256,1,5,5,0,True,
+syn_500k,zscore,OMP-2,256,1,5,5,0,True,
+syn_500k,zscore,OMP-4,256,1,5,5,0,True,
+syn_500k,zscore,OMP-8,256,1,5,5,0,True,
+syn_500k,zscore,OMP-12,256,1,5,5,0,True,
+syn_500k,zscore,MPI-2,256,1,5,5,0,True,
+syn_500k,zscore,MPI-4,256,1,5,5,0,True,
+syn_500k,zscore,HYB-2x2,256,1,5,5,0,True,
+syn_500k,zscore,HYB-2x4,256,1,5,5,0,True,
+syn_500k,mad,C-1,256,1,5,5,0,True,
+syn_500k,mad,PY-SEQ,256,1,5,5,0,True,
+syn_500k,mad,OMP-2,256,1,5,5,0,True,
+syn_500k,mad,OMP-4,256,1,5,5,0,True,
+syn_500k,mad,OMP-8,256,1,5,5,0,True,
+syn_500k,mad,OMP-12,256,1,5,5,0,True,
+syn_500k,mad,MPI-2,256,1,5,5,0,True,
+syn_500k,mad,MPI-4,256,1,5,5,0,True,
+syn_500k,mad,HYB-2x2,256,1,5,5,0,True,
+syn_500k,mad,HYB-2x4,256,1,5,5,0,True,
+syn_500k,kmeans,C-1,256,1,5,5,0,True,
+syn_500k,kmeans,PY-SEQ,256,1,5,5,0,True,
+syn_500k,kmeans,OMP-2,256,1,5,5,0,True,
+syn_500k,kmeans,OMP-4,256,1,5,5,0,True,
+syn_500k,kmeans,OMP-8,256,1,5,5,0,True,
+syn_500k,kmeans,OMP-12,256,1,5,5,0,True,
+syn_500k,kmeans,MPI-2,256,1,5,5,0,True,
+syn_500k,kmeans,MPI-4,256,1,5,5,0,True,
+syn_500k,kmeans,HYB-2x2,256,1,5,5,0,True,
+syn_500k,kmeans,HYB-2x4,256,1,5,5,0,True,
+syn_500k,iforest,C-1,256,1,5,5,0,True,
+syn_500k,iforest,PY-SEQ,256,1,5,5,0,True,
+syn_500k,iforest,OMP-2,256,1,5,5,0,True,
+syn_500k,iforest,OMP-4,256,1,5,5,0,True,
+syn_500k,iforest,OMP-8,256,1,5,5,0,True,
+syn_500k,iforest,OMP-12,256,1,5,5,0,True,
 syn_1M,zscore,C-1,256,1,5,5,0,True,
-syn_1M,zscore,PY-SEQ,256,1,0,5,0,False,not run yet
+syn_1M,zscore,PY-SEQ,256,1,5,5,0,True,
 syn_1M,zscore,OMP-2,256,1,5,5,0,True,
-syn_1M,zscore,OMP-4,256,1,0,5,0,False,not run yet
-syn_1M,zscore,OMP-8,256,1,0,5,0,False,not run yet
-syn_1M,zscore,OMP-12,256,1,0,5,0,False,not run yet
+syn_1M,zscore,OMP-4,256,1,5,5,0,True,
+syn_1M,zscore,OMP-8,256,1,5,5,0,True,
+syn_1M,zscore,OMP-12,256,1,5,5,0,True,
 syn_1M,zscore,MPI-2,256,1,5,5,0,True,
-syn_1M,zscore,MPI-4,256,1,0,5,0,False,not run yet
-syn_1M,zscore,HYB-2x2,256,1,0,5,0,False,not run yet
-syn_1M,zscore,HYB-2x4,256,1,0,5,0,False,not run yet
-syn_1M,mad,C-1,256,1,0,5,0,False,not run yet
-syn_1M,mad,PY-SEQ,256,1,0,5,0,False,not run yet
-syn_1M,mad,OMP-2,256,1,0,5,0,False,not run yet
-syn_1M,mad,OMP-4,256,1,0,5,0,False,not run yet
-syn_1M,mad,OMP-8,256,1,0,5,0,False,not run yet
-syn_1M,mad,OMP-12,256,1,0,5,0,False,not run yet
-syn_1M,mad,MPI-2,256,1,0,5,0,False,not run yet
-syn_1M,mad,MPI-4,256,1,0,5,0,False,not run yet
-syn_1M,mad,HYB-2x2,256,1,0,5,0,False,not run yet
-syn_1M,mad,HYB-2x4,256,1,0,5,0,False,not run yet
-syn_1M,kmeans,C-1,256,1,0,5,0,False,not run yet
-syn_1M,kmeans,PY-SEQ,256,1,0,5,0,False,not run yet
-syn_1M,kmeans,OMP-2,256,1,0,5,0,False,not run yet
-syn_1M,kmeans,OMP-4,256,1,0,5,0,False,not run yet
-syn_1M,kmeans,OMP-8,256,1,0,5,0,False,not run yet
-syn_1M,kmeans,OMP-12,256,1,0,5,0,False,not run yet
-syn_1M,kmeans,MPI-2,256,1,0,5,0,False,not run yet
-syn_1M,kmeans,MPI-4,256,1,0,5,0,False,not run yet
-syn_1M,kmeans,HYB-2x2,256,1,0,5,0,False,not run yet
-syn_1M,kmeans,HYB-2x4,256,1,0,5,0,False,not run yet
-syn_1M,iforest,C-1,256,1,0,5,0,False,not run yet
-syn_1M,iforest,PY-SEQ,256,1,0,5,0,False,not run yet
-syn_1M,iforest,OMP-2,256,1,0,5,0,False,not run yet
-syn_1M,iforest,OMP-4,256,1,0,5,0,False,not run yet
-syn_1M,iforest,OMP-8,256,1,0,5,0,False,not run yet
-syn_1M,iforest,OMP-12,256,1,0,5,0,False,not run yet
-syn_2M,zscore,C-1,256,1,0,5,0,False,not run yet
-syn_2M,zscore,PY-SEQ,256,1,0,5,0,False,not run yet
-syn_2M,zscore,OMP-2,256,1,0,5,0,False,not run yet
-syn_2M,zscore,OMP-4,256,1,0,5,0,False,not run yet
-syn_2M,zscore,OMP-8,256,1,0,5,0,False,not run yet
-syn_2M,zscore,OMP-12,256,1,0,5,0,False,not run yet
-syn_2M,zscore,MPI-2,256,1,0,5,0,False,not run yet
-syn_2M,zscore,MPI-2-scatter,256,1,0,5,0,False,not run yet
-syn_2M,zscore,MPI-4,256,1,0,5,0,False,not run yet
-syn_2M,zscore,MPI-4-scatter,256,1,0,5,0,False,not run yet
-syn_2M,zscore,HYB-2x2,256,1,0,5,0,False,not run yet
-syn_2M,zscore,HYB-2x4,256,1,0,5,0,False,not run yet
-syn_2M,mad,C-1,256,1,0,5,0,False,not run yet
-syn_2M,mad,OMP-2,256,1,0,5,0,False,not run yet
-syn_2M,mad,OMP-4,256,1,0,5,0,False,not run yet
-syn_2M,mad,OMP-8,256,1,0,5,0,False,not run yet
-syn_2M,mad,OMP-12,256,1,0,5,0,False,not run yet
-syn_2M,mad,MPI-2,256,1,0,5,0,False,not run yet
-syn_2M,mad,MPI-2-scatter,256,1,0,5,0,False,not run yet
-syn_2M,mad,MPI-4,256,1,0,5,0,False,not run yet
-syn_2M,mad,MPI-4-scatter,256,1,0,5,0,False,not run yet
-syn_2M,mad,HYB-2x2,256,1,0,5,0,False,not run yet
-syn_2M,mad,HYB-2x4,256,1,0,5,0,False,not run yet
-syn_2M,kmeans,C-1,256,1,0,5,0,False,not run yet
-syn_2M,kmeans,PY-SEQ,256,1,0,5,0,False,not run yet
-syn_2M,kmeans,OMP-2,256,1,0,5,0,False,not run yet
-syn_2M,kmeans,OMP-4,256,1,0,5,0,False,not run yet
-syn_2M,kmeans,OMP-8,256,1,0,5,0,False,not run yet
-syn_2M,kmeans,OMP-12,256,1,0,5,0,False,not run yet
-syn_2M,kmeans,MPI-2,256,1,0,5,0,False,not run yet
-syn_2M,kmeans,MPI-2-scatter,256,1,0,5,0,False,not run yet
-syn_2M,kmeans,MPI-4,256,1,0,5,0,False,not run yet
-syn_2M,kmeans,MPI-4-scatter,256,1,0,5,0,False,not run yet
-syn_2M,kmeans,HYB-2x2,256,1,0,5,0,False,not run yet
-syn_2M,kmeans,HYB-2x4,256,1,0,5,0,False,not run yet
-syn_2M,iforest,C-1,256,1,0,5,0,False,not run yet
-syn_2M,iforest,PY-SEQ,256,1,0,5,0,False,not run yet
-syn_2M,iforest,OMP-2,256,1,0,5,0,False,not run yet
-syn_2M,iforest,OMP-4,256,1,0,5,0,False,not run yet
-syn_2M,iforest,OMP-8,256,1,0,5,0,False,not run yet
-syn_2M,iforest,OMP-12,256,1,0,5,0,False,not run yet
-syn_5M,zscore,C-1,256,1,0,5,0,False,not run yet
-syn_5M,zscore,OMP-2,256,1,0,5,0,False,not run yet
-syn_5M,zscore,OMP-4,256,1,0,5,0,False,not run yet
-syn_5M,zscore,OMP-8,256,1,0,5,0,False,not run yet
-syn_5M,zscore,OMP-12,256,1,0,5,0,False,not run yet
-syn_5M,zscore,MPI-2,256,1,0,5,0,False,not run yet
-syn_5M,zscore,MPI-4,256,1,0,5,0,False,not run yet
-syn_5M,zscore,HYB-2x2,256,1,0,5,0,False,not run yet
-syn_5M,zscore,HYB-2x4,256,1,0,5,0,False,not run yet
-syn_5M,mad,C-1,256,1,0,5,0,False,not run yet
+syn_1M,zscore,MPI-4,256,1,5,5,0,True,
+syn_1M,zscore,HYB-2x2,256,1,5,5,0,True,
+syn_1M,zscore,HYB-2x4,256,1,5,5,0,True,
+syn_1M,mad,C-1,256,1,5,5,0,True,
+syn_1M,mad,PY-SEQ,256,1,5,5,0,True,
+syn_1M,mad,OMP-2,256,1,5,5,0,True,
+syn_1M,mad,OMP-4,256,1,5,5,0,True,
+syn_1M,mad,OMP-8,256,1,5,5,0,True,
+syn_1M,mad,OMP-12,256,1,5,5,0,True,
+syn_1M,mad,MPI-2,256,1,5,5,0,True,
+syn_1M,mad,MPI-4,256,1,5,5,0,True,
+syn_1M,mad,HYB-2x2,256,1,5,5,0,True,
+syn_1M,mad,HYB-2x4,256,1,5,5,0,True,
+syn_1M,kmeans,C-1,256,1,5,5,0,True,
+syn_1M,kmeans,PY-SEQ,256,1,5,5,0,True,
+syn_1M,kmeans,OMP-2,256,1,5,5,0,True,
+syn_1M,kmeans,OMP-4,256,1,5,5,0,True,
+syn_1M,kmeans,OMP-8,256,1,5,5,0,True,
+syn_1M,kmeans,OMP-12,256,1,5,5,0,True,
+syn_1M,kmeans,MPI-2,256,1,5,5,0,True,
+syn_1M,kmeans,MPI-4,256,1,5,5,0,True,
+syn_1M,kmeans,HYB-2x2,256,1,5,5,0,True,
+syn_1M,kmeans,HYB-2x4,256,1,5,5,0,True,
+syn_1M,iforest,C-1,256,1,5,5,0,True,
+syn_1M,iforest,PY-SEQ,256,1,5,5,0,True,
+syn_1M,iforest,OMP-2,256,1,5,5,0,True,
+syn_1M,iforest,OMP-4,256,1,5,5,0,True,
+syn_1M,iforest,OMP-8,256,1,5,5,0,True,
+syn_1M,iforest,OMP-12,256,1,5,5,0,True,
+syn_2M,zscore,C-1,256,1,5,5,0,True,
+syn_2M,zscore,PY-SEQ,256,1,5,5,0,True,
+syn_2M,zscore,OMP-2,256,1,5,5,0,True,
+syn_2M,zscore,OMP-4,256,1,5,5,0,True,
+syn_2M,zscore,OMP-8,256,1,5,5,0,True,
+syn_2M,zscore,OMP-12,256,1,5,5,0,True,
+syn_2M,zscore,MPI-2,256,1,5,5,0,True,
+syn_2M,zscore,MPI-2-scatter,256,1,5,5,0,True,
+syn_2M,zscore,MPI-4,256,1,5,5,0,True,
+syn_2M,zscore,MPI-4-scatter,256,1,5,5,0,True,
+syn_2M,zscore,HYB-2x2,256,1,5,5,0,True,
+syn_2M,zscore,HYB-2x4,256,1,5,5,0,True,
+syn_2M,mad,C-1,256,1,5,5,0,True,
+syn_2M,mad,OMP-2,256,1,5,5,0,True,
+syn_2M,mad,OMP-4,256,1,5,5,0,True,
+syn_2M,mad,OMP-8,256,1,5,5,0,True,
+syn_2M,mad,OMP-12,256,1,5,5,0,True,
+syn_2M,mad,MPI-2,256,1,5,5,0,True,
+syn_2M,mad,MPI-2-scatter,256,1,5,5,0,True,
+syn_2M,mad,MPI-4,256,1,5,5,0,True,
+syn_2M,mad,MPI-4-scatter,256,1,5,5,0,True,
+syn_2M,mad,HYB-2x2,256,1,5,5,0,True,
+syn_2M,mad,HYB-2x4,256,1,5,5,0,True,
+syn_2M,kmeans,C-1,256,1,5,5,0,True,
+syn_2M,kmeans,PY-SEQ,256,1,5,5,0,True,
+syn_2M,kmeans,OMP-2,256,1,5,5,0,True,
+syn_2M,kmeans,OMP-4,256,1,5,5,0,True,
+syn_2M,kmeans,OMP-8,256,1,5,5,0,True,
+syn_2M,kmeans,OMP-12,256,1,5,5,0,True,
+syn_2M,kmeans,MPI-2,256,1,5,5,0,True,
+syn_2M,kmeans,MPI-2-scatter,256,1,5,5,0,True,
+syn_2M,kmeans,MPI-4,256,1,5,5,0,True,
+syn_2M,kmeans,MPI-4-scatter,256,1,5,5,0,True,
+syn_2M,kmeans,HYB-2x2,256,1,5,5,0,True,
+syn_2M,kmeans,HYB-2x4,256,1,5,5,0,True,
+syn_2M,iforest,C-1,256,1,5,5,0,True,
+syn_2M,iforest,PY-SEQ,256,1,5,5,0,True,
+syn_2M,iforest,OMP-2,256,1,5,5,0,True,
+syn_2M,iforest,OMP-4,256,1,5,5,0,True,
+syn_2M,iforest,OMP-8,256,1,5,5,0,True,
+syn_2M,iforest,OMP-12,256,1,5,5,0,True,
+syn_5M,zscore,C-1,256,1,5,5,0,True,
+syn_5M,zscore,OMP-2,256,1,5,5,0,True,
+syn_5M,zscore,OMP-4,256,1,5,5,0,True,
+syn_5M,zscore,OMP-8,256,1,5,5,0,True,
+syn_5M,zscore,OMP-12,256,1,5,5,0,True,
+syn_5M,zscore,MPI-2,256,1,5,5,0,True,
+syn_5M,zscore,MPI-4,256,1,5,5,0,True,
+syn_5M,zscore,HYB-2x2,256,1,5,5,0,True,
+syn_5M,zscore,HYB-2x4,256,1,5,5,0,True,
+syn_5M,mad,C-1,256,1,0,5,0,False,incomplete: 0 of 5 timed runs (campaign interrupted?)
 syn_5M,mad,OMP-2,256,1,0,5,0,False,not run yet
 syn_5M,mad,OMP-4,256,1,0,5,0,False,not run yet
 syn_5M,mad,OMP-8,256,1,0,5,0,False,not run yet

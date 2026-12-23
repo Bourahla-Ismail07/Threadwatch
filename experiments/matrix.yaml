@@ -1,6 +1,6 @@
 # D-08 experiment matrix. Everything the campaign runs is defined here; nothing is hard-coded in the harness.
 
-datasets: [syn_1M, syn_2M, syn_5M, syn_10M, syn_20M]      # add syn_50M if memory and time allow
+datasets: [syn_100k, syn_250k, syn_500k, syn_1M, syn_2M, syn_5M, syn_10M, syn_20M]      # add syn_50M if memory and time allow
 detectors: [zscore, mad, kmeans, iforest]
 window: {w: 256, s: 1}
 
