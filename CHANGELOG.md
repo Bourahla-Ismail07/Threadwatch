@@ -1,5 +1,12 @@
 # Changelog
 
+## D-10
+- D-10 (report part): final report in English and French (`report/`). Demo script, `make demo`/`bench` and tag `v1.0.0` are still to do.
+- H1 (OpenMP efficiency above 70%): supported. z-score, MAD and K-Means keep at least 82% up to 8 threads.
+- H2 (parallel output equals one thread): supported.
+- H3 (size below which parallel is slower): inconclusive; no size under 100k was measured.
+- H4 (MPI does not beat OpenMP on one machine): rejected for MPI, supported for the hybrid half.
+
 # D-08 
 - D-08: benchmark campaign (matrix, protocol, raw results.csv, machine.json, summary tables)
 
