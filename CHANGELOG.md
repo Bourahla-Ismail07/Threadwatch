@@ -1,10 +1,13 @@
 # Changelog
 
+## v1.0.0 (2026-12-23)
+- First stable release of Threadwatch (D-01 to D-11).
+
 ## D-11
 - D-11: Rust CLI `tw` (doctor, build, test, run, race, bench, results, serve, help) with interactive menus, shell and live view. Isolation Forest added to the runner and dashboard.
 
 ## D-10
-- D-10 (report part): final report in English and French (`report/`). Demo script, `make demo`/`bench` and tag `v1.0.0` are still to do.
+- D-10 (report part): final report in English and French (`report/`). Demo script (`docs/demo.md`) and `make build`/`demo`/`bench`.
 - H1 (OpenMP efficiency above 70%): supported. z-score, MAD and K-Means keep at least 82% up to 8 threads.
 - H2 (parallel output equals one thread): supported.
 - H3 (size below which parallel is slower): inconclusive; no size under 100k was measured.

@@ -396,7 +396,7 @@ On a 12-thread Windows laptop, OpenMP brought the rolling z-score, MAD and K-Mea
 
 # Appendix A. Deliverables: what was done and how
 
-The project was split into eleven deliverables, each meant to have its own branch, tests, changelog line and merge to the main branch (D-10 and D-11 are still open at the date of this report). The table gives the teacher's expected item, and the sections below say what was done, how, and where the evidence is.
+The project was split into eleven deliverables, each meant to have its own branch, tests, changelog line and merge to the main branch (all eleven are merged at the date of this report). The table gives the teacher's expected item, and the sections below say what was done, how, and where the evidence is.
 
 **Table 17.** Deliverables and the item each one answers.
 
@@ -452,11 +452,11 @@ The project was split into eleven deliverables, each meant to have its own branc
 
 ## D-10 — Final report and demonstration
 
-**What:** this report, a demonstration script and a release. **How:** the report follows the structure of the course brief (abstract, introduction, related work, materials and methods, results, discussion, conclusion, appendix), with tables generated from the analysis outputs. The planned 10-minute demonstration covers the problem, the Python baseline, the SDK, the live race view on a 5M series, the results and the conclusion. **Status:** the report is delivered; the demonstration script (docs/demo.md), the final Makefile targets and the v1.0.0 release tag are not yet done.
+**What:** this report, a demonstration script and a release. **How:** the report follows the structure of the course brief (abstract, introduction, related work, materials and methods, results, discussion, conclusion, appendix), with tables generated from the analysis outputs. The planned 10-minute demonstration covers the problem, the Python baseline, the SDK, the live race view on a 5M series, the results and the conclusion. **Status:** the report, the demonstration script (docs/demo.md) and the Makefile targets (build, test, demo, bench) are delivered and released as v1.0.0.
 
 ## D-11 — Rust command-line tool (optional)
 
-**What:** an optional terminal tool, tw, that runs doctor, build, test, run, race, bench, results and serve with a live terminal view. **How:** a Rust program that starts the existing build, test and run commands as processes and reads the progress counters read-only; it computes nothing itself and never animates while a benchmark cell is timed. **Status:** written as an extra; at the time of this report it has not been merged into the main branch and its Windows build and cancellation behaviour are not yet validated, so no result in this report depends on it.
+**What:** an optional terminal tool, tw, that runs doctor, build, test, run, race, bench, results and serve with a live terminal view. **How:** a Rust program that starts the existing build, test and run commands as processes and reads the progress counters read-only; it computes nothing itself and never animates while a benchmark cell is timed. **Status:** merged into the main branch as an optional extra; no result in this report depends on it.
 
 # Appendix B. Experimental details
 
