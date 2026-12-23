@@ -1,0 +1,66 @@
+Threadwatch Academic Non-Commercial License, version 1.0
+
+Copyright (c) 2026 Ismail Ahmed Abdelaziz Bourahla. All rights reserved.
+
+"Author" means Ismail Ahmed Abdelaziz Bourahla. "Work" means the source code,
+documentation, reports, figures, measurement results, logo and other material
+of the Threadwatch repository in which the Author holds rights.
+
+This Work is public so that it can be read, studied and verified. It is NOT
+open source and it is NOT in the public domain. Every right that this license
+does not expressly grant is reserved. By using the Work you accept these terms.
+
+1. PERMITTED USES
+You may, free of charge and only for non-commercial academic, research,
+teaching or personal study purposes:
+  a) read, download and clone the Work;
+  b) build and run the software and reproduce its measurements;
+  c) modify it for your own study or research;
+  d) share copies or modified versions, provided that you keep this license
+     and the copyright notice, credit the Author, link to the original
+     repository, state clearly what you changed, and apply these same terms to
+     the parts that come from the Work.
+
+2. MANDATORY CITATION
+Any scientific publication, thesis, report, course project, presentation,
+software or other work that uses, extends, compares with or is derived from the
+Work MUST cite it:
+
+  Bourahla, I. A. A. (2026). Threadwatch: parallel anomaly detection in
+  server-metric time series with OpenMP, MPI and hybrid parallelism.
+  https://github.com/Bourahla-Ismail07/Threadwatch
+
+3. PROHIBITED WITHOUT THE AUTHOR'S PRIOR WRITTEN PERMISSION
+  a) presenting or submitting the Work, or any part of it, as your own,
+     including as coursework, a thesis or a publication;
+  b) copying, redistributing or publishing it outside the terms of section 1;
+  c) any commercial use: selling it, including it in a product or paid service,
+     using it in the operations of a business, or any use intended for
+     commercial advantage or payment;
+  d) removing or altering copyright, license or attribution notices;
+  e) using the Author's name or the Threadwatch name or logo to suggest that
+     the Author endorses your work.
+
+For another use, ask the Author through https://github.com/Bourahla-Ismail07.
+
+4. BREACH
+Any use outside these terms is unlicensed and infringes the Author's rights.
+The permissions of section 1 end automatically on breach, and the Author may
+take any action the law allows.
+
+5. THIRD-PARTY MATERIAL AND RIGHTS UNDER LAW
+Libraries, tools, data sets (including NAB and SMD) and publications made by
+others remain under their own licenses; this license does not cover them.
+Nothing here limits rights that applicable law gives you regardless of a
+license (such as lawful quotation), or the rights that GitHub's Terms of
+Service give its users to view and fork public repositories.
+
+6. NO WARRANTY
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. TO THE EXTENT THE
+LAW ALLOWS, THE AUTHOR IS NOT LIABLE FOR ANY CLAIM OR DAMAGE ARISING FROM THE
+WORK OR ITS USE.
+
+7. GOVERNING LAW
+This license is governed by the law of Algeria, including Ordinance No. 03-05
+of 19 July 2003 on copyright and related rights, without limiting protection
+that applies in other countries.

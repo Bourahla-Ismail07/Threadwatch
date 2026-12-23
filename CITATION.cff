@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Citation is mandatory for any work that uses or builds on Threadwatch (see LICENSE)."
+title: "Threadwatch: parallel anomaly detection in server-metric time series with OpenMP, MPI and hybrid parallelism"
+type: software
+authors:
+  - family-names: "Bourahla"
+    given-names: "Ismail Ahmed Abdelaziz"
+repository-code: "https://github.com/Bourahla-Ismail07/Threadwatch"
+license-url: "https://github.com/Bourahla-Ismail07/Threadwatch/blob/main/LICENSE"

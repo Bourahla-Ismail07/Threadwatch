@@ -1,71 +1,115 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/logo-dark.png">
+    <img src="docs/img/logo-light.png" alt="Threadwatch: same detections, in a fraction of the time" width="640">
+  </picture>
+</p>
+
 # Threadwatch
 
-Parallel anomaly detection in long server-metric time series with OpenMP, MPI and hybrid parallelism (C SDK as a DLL, called from Python).
-Project sheet: [`report/project-sheet.md`](report/project-sheet.md) · Docs: [`docs/`](docs/implementation-docs.md)
+Parallel anomaly detection in long server-metric time series with OpenMP, MPI and hybrid parallelism. The kernels are written in C (built as a DLL), called from Python, and driven from a Rust command line (`tw`) or a live web dashboard.
+
+**Author:** Ismail Ahmed Abdelaziz Bourahla, 4th-year Computer Science Engineering student (AI specialisation).
+
+[Final report (EN)](report/report.pdf) · [Rapport (FR)](report/report-fr.pdf) · [Results](docs/results.md) · [CLI](docs/cli.md) · [Architecture](docs/system-architecture.md) · [License](LICENSE)
+
+## What is inside
+
+| Part | Content |
+|---|---|
+| Detectors | rolling z-score, rolling median/MAD, K-Means distance, Isolation Forest (scikit-learn scoring) |
+| Execution modes | sequential Python, sequential C (the reference), OpenMP, MPI, hybrid MPI + OpenMP |
+| `sdk/` | C11 + OpenMP kernels and their public header |
+| `python/threadwatch/` | wrappers, data tools, MPI driver, dashboard service |
+| `crates/tw-cli/` | the `tw` command line |
+| `experiments/` | benchmark campaign, analysis, raw results and figures |
+
+## Results
+
+Measured on one machine (Intel Core i5-12450HX, 8 physical and 12 logical cores, Windows 11, MS-MPI), window 256, stride 1, synthetic series.
+
+| Kernel | Series | OpenMP speedup, 12 threads vs 1 C thread | Gain from Python to 1 C thread |
+|---|---|---|---|
+| z-score | 5M | 10.1× | 4.1× (at 2M) |
+| MAD | 2M | 10.6× | 1.4× (at 1M) |
+| K-Means distance | 2M | 9.5× | 5.7× (at 2M) |
+| Isolation Forest | up to 2M | at most 1.21× | 1.5× (at 2M) |
+
+| Hypothesis | Outcome |
+|---|---|
+| H1: OpenMP efficiency above 70% up to the physical cores (z-score, MAD) | supported |
+| H2: parallel output equals the one-thread output | supported |
+| H3: below some size, parallel is slower than one thread | inconclusive (no size under 100k measured) |
+| H4: MPI does not beat OpenMP on one machine; hybrid helps when tuned | MPI half rejected, hybrid half supported |
+
+Limits: one laptop with a hybrid CPU, and the one-thread reference was not pinned to a performance core, so the speedups may be on the generous side. Details are in the report.
 
 ## Setup (Windows)
 
 | Step | Where | Command |
 |---|---|---|
 | 1. Compiler | MSYS2 UCRT64 shell | `pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-make mingw-w64-ucrt-x86_64-libgomp` |
-| 2. MPI | Windows | Install MS-MPI **runtime** (`msmpisetup.exe`) and **SDK** (`msmpisdk.msi`) |
-| 3. Python | PowerShell, python.org Python 3.10+ (64-bit, not the MSYS2 one) | `python -m venv .venv` then `.venv\Scripts\Activate.ps1` |
-| 4. Packages | PowerShell, venv active | `pip install numpy pandas scikit-learn scipy matplotlib mpi4py fastapi uvicorn psutil pytest ruff` then `pip install -e .` |
-| 5. Build DLL | MSYS2 UCRT64 shell | `make build/threadwatch.dll` |
-| 6. Test | PowerShell, venv active | `python -m pytest tests/python -q` |
-| 7. Hello MPI | PowerShell, venv active | `mpiexec -n 2 python experiments/hello_mpi.py` |
+| 2. MPI | Windows | install the MS-MPI runtime (`msmpisetup.exe`) and SDK (`msmpisdk.msi`) |
+| 3. Python 3.10+ (64-bit, from python.org) | PowerShell | `python -m venv .venv` then `.venv\Scripts\Activate.ps1` |
+| 4. Packages | PowerShell, venv active | `pip install numpy pandas scikit-learn scipy matplotlib mpi4py fastapi uvicorn psutil pyyaml httpx pytest ruff` then `pip install -e .` |
+| 5. Build the DLL | MSYS2 UCRT64 shell | `make build/threadwatch.dll` |
+| 6. Data | PowerShell, venv active | `python -m threadwatch.data all` |
+| 7. Tests | PowerShell, venv active | `python -m pytest tests/python -q` |
 
-Notes:
-- `cannot find -lgomp` at the link step: install `mingw-w64-ucrt-x86_64-libgomp` (step 1).
-- Python 3.14 from MSYS2 cannot build `mpi4py`; use the python.org build, which has a prebuilt wheel.
-- `make test` works only where `make` and `python` share a PATH; from PowerShell use step 6.
+- `cannot find -lgomp`: install `libgomp` (step 1).
+- The MSYS2 Python cannot build `mpi4py`; use the python.org build.
+- Rebuild the DLL after any change in `sdk/`, with no Python session holding it open.
 
-## Data (D-02)
+`data/` is not versioned. Sources, licences and plots are in [`docs/data.md`](docs/data.md).
 
-```powershell
-python -m threadwatch.data all      # clones NAB and OmniAnomaly into data/raw, converts, generates syn_1M..syn_20M, rebuilds docs/data.md
-```
+## Command line
 
-`data/` is not versioned. Details, licences and plots: [`docs/data.md`](docs/data.md). Literature review (draft): [`report/state-of-the-art.md`](report/state-of-the-art.md).
-
-## Python baseline (D-03)
+Needs Rust (`winget install Rustlang.Rustup`, then a new terminal).
 
 ```powershell
-python experiments/first_results.py --datasets syn_1M syn_2M nab_ec2_cpu_utilization_24ae8d nab_ec2_cpu_utilization_5f5533
+cd crates\tw-cli
+cargo build --release
+copy target\release\tw.exe ..\..\tw.exe
+cd ..\..
+.\tw.exe doctor
 ```
-
-Writes `experiments/out/first-results.csv` and [`docs/first-results.md`](docs/first-results.md) (F1 table and `T_py`).
-
-## C SDK, one thread (D-04)
-
-Kernels in `sdk/src/`: window features, z-score, MAD (quickselect), K-Means score. Public ABI in `sdk/include/threadwatch.h`; Python wrappers in `python/threadwatch/sdk.py`.
 
 ```powershell
-python experiments/t1_results.py       # T1, G_lang = T_py / T1 and equivalence on syn_1M -> docs/t1-results.md
+.\tw.exe                      # interactive shell
+.\tw.exe run                  # one run, menus ask for what is missing
+.\tw.exe run -d syn_5M --detector mad --mode omp -t 4
+.\tw.exe race -d syn_5M --detector mad --modes c1,omp4,mpi4,hyb2x2
+.\tw.exe test --all
+.\tw.exe results --detector mad
 ```
 
-Rebuild the DLL (MSYS2 UCRT64 shell, `make build/threadwatch.dll`) after any change in `sdk/`. Python must not have the DLL loaded while it is rebuilt (close running Python sessions).
+K-Means needs its models once: `python -m threadwatch.mpi.make_model --all`. All commands are listed in [`docs/cli.md`](docs/cli.md).
 
-## OpenMP kernels (D-05)
-
-All kernels take `threads=`; the output is bit-identical for every thread count (one writer per output slot, no float reductions). Requests above the logical core count are capped and the real count is in `stats.threads`. Per-thread progress counters: `sdk.progress_array(threads)` (64-byte stride) and `sdk.progress_total()`.
+## Dashboard
 
 ```powershell
-python experiments/omp_quick_scaling.py      # speedup at 1,2,4,8,max threads on syn_5M + MAD schedule comparison -> docs/omp-notes.md
+python -m uvicorn threadwatch.service.app:app --port 8000
 ```
 
-Run it on a quiet machine, **not** pinned to one CPU (plugged in, other apps closed, OneDrive paused). Rebuild the DLL after any change in `sdk/` (MSYS2 UCRT64 shell, `make build/threadwatch.dll`).
+Then open <http://localhost:8000>. See [`docs/dashboard.md`](docs/dashboard.md).
 
-## Machine: logical vs physical cores
-
-`tw_max_threads()` returns the number of **logical** cores; the physical count can be lower. Record both:
+## Reproduce the measurements
 
 ```powershell
-python experiments/cpu_info.py
+python experiments/run_matrix.py --dry-run    # cells and time estimate
+python experiments/run_matrix.py              # the campaign, resumes if interrupted
+python experiments/summarize.py               # summary tables
+python experiments/run_analysis.py            # figures and docs/results.md
 ```
 
-It writes `experiments/out/machine.json`. Result for this machine:
+This rewrites the files in `experiments/out/`. Protocol: [`docs/benchmark-campaign.md`](docs/benchmark-campaign.md).
 
-| tw_max_threads() | logical cores | physical cores |
-|---|---|---|
-| 12 | 12 | 8 |
+## License and citation
+
+Copyright (c) 2026 Ismail Ahmed Abdelaziz Bourahla. Public for non-commercial academic, research and study use only, under the [Threadwatch Academic Non-Commercial License](LICENSE). This is not an open-source license.
+
+Work that uses or builds on this project **must cite it** (see [`CITATION.cff`](CITATION.cff)):
+
+> Bourahla, I. A. A. (2026). *Threadwatch: parallel anomaly detection in server-metric time series with OpenMP, MPI and hybrid parallelism.* https://github.com/Bourahla-Ismail07/Threadwatch
+
+Parts of the code and documentation were developed with the assistance of Claude (Anthropic).
