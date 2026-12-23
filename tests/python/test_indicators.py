@@ -352,16 +352,16 @@ def test_all_ten_figures_regenerate_from_the_csv(synth, tmp_path, theme):
         f = out / f"F{i:02d}.png"
         assert f.exists() and f.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n" and f.stat().st_size > 5_000
     assert [i for i, s in status.items() if s != "ok"] == [9]                          # F9 needs the D-05.6 schedule data
-    assert "schedule_mad.csv" in status[9] and "not produced by the D-08 matrix" in status[9]
+    assert "omp-schedule.csv" in status[9] and "not produced by the D-08 matrix" in status[9]
 
 
 def test_f9_is_drawn_when_the_schedule_data_exists_and_rejects_a_bad_file(synth, tmp_path):
     ct = cell_table_of(synth)
-    rows = [{"dataset": "syn_5M", "n": 5_000_000, "threads": p, "schedule": s, "repeat": r, "total_s": 30 / p * (1.0 if s == "static" else 0.95) * (1 + 0.01 * r)}
-            for p in (1, 2, 4, 8) for s in ("static", "dynamic") for r in range(5)]
-    pd.DataFrame(rows).to_csv(tmp_path / "schedule_mad.csv", index=False)
+    rows = [{"threads": p, "schedule": k, "wall_ms": w, "min_ms": 0.98 * w, "spread_pct": 1.0}
+            for p in (1, 2, 4, 8) for k in ("static", "dynamic") for w in [30_000 / p * (1.0 if k == "static" else 0.95)]]
+    pd.DataFrame(rows).to_csv(tmp_path / "omp-schedule.csv", index=False)
     assert make_figures.make_all(ct, MACHINE, 1, tmp_path / "f", "light", str(tmp_path))[9] == "ok"
-    pd.DataFrame({"x": [1]}).to_csv(tmp_path / "schedule_mad.csv", index=False)
+    pd.DataFrame({"x": [1]}).to_csv(tmp_path / "omp-schedule.csv", index=False)
     st = make_figures.make_all(ct, MACHINE, 1, tmp_path / "g", "light", str(tmp_path))[9]
     assert st.startswith("no data") and "columns" in st
 

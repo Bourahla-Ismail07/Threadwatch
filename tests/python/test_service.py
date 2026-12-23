@@ -379,3 +379,32 @@ def test_mpi_scatter_flags_appear_after_the_gather(data, tmp_path):
     assert all(not p["flags"] for p in prog[:-1]) and prog[-1]["flagsTotal"] == ref[-1][1]["result"]["flags"] > 0
     r = c.post("/api/runs", json={"dataset": "syn_t", "mode": "MPI", "ranks": 1, "inputMode": "scatter"})
     assert r.status_code == 422
+
+
+# ---------------------------------------------------------------- Isolation Forest (C features + scikit-learn)
+def _real_client(data, tmp_path):
+    cfg = Settings(data_root=data, runs_root=tmp_path / "runs", results_csv=tmp_path / "r.csv", ui_dir=tmp_path / "x",
+                   w=W, s=S, thresh_windows=3_000)
+    return TestClient(create_app(cfg))
+
+
+def test_isolation_forest_runs_c1_and_omp_with_the_same_flags(data, tmp_path):
+    pytest.importorskip("sklearn")
+    c = _real_client(data, tmp_path)
+    res = {}
+    for body in ({"mode": "C-1"}, {"mode": "OMP", "threads": 2, "allowOversubscribe": True}):
+        _, ev = run_and_collect(c, dataset="syn_t", detector="iforest", **body)
+        assert ev[-1][0] == "done", ev[-1]
+        r = ev[-1][1]["result"]
+        res[r["mode"]] = r
+        assert r["countersSum"] == NW                       # one counter, scoring stage
+        assert ev[0][1]["slots"] == 1
+    assert res["C-1"]["flags"] == res["OMP-2"]["flags"] > 0
+    assert res["C-1"]["f1"] is not None
+
+
+def test_isolation_forest_rejects_mpi_and_python_modes(data, tmp_path):
+    c = _real_client(data, tmp_path)
+    for body in ({"mode": "PY-SEQ"}, {"mode": "MPI", "ranks": 2, "allowOversubscribe": True}):
+        r = c.post("/api/runs", json=dict(dataset="syn_t", detector="iforest", **body))
+        assert r.status_code == 400 and r.json()["code"] == "unsupported", r.text

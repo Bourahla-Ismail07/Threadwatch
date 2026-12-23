@@ -1,0 +1,443 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Threadwatch CLI Animations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: control bar over a terminal pane (left) and a spec card (right); stacks on narrow screens.
+   Palette: Threadwatch brand tokens, dark first. Type: Inter for the page, JetBrains Mono for the terminal. */
+:root{
+  --bg:#0D1117; --card:#151B23; --line:#263040; --fg:#E6EDF3; --muted:#8B98A9; --accent:#2DD4BF; --on-accent:#0D1117;
+  --ui:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* the terminal stays dark in both themes, like a real terminal window */
+  --t-bg:#0A0E14; --t-fg:#D7DEE7; --t-dim:#6F7C8E; --t-seq:#9AA6B2; --t-omp:#2DD4BF; --t-mpi:#60A5FA; --t-hyb:#A78BFA;
+  --t-alert:#F87171; --t-warn:#FBBF24; --t-ok:#4ADE80;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#F6F8FB;--card:#FFFFFF;--line:#D5DCE6;--fg:#0D1117;--muted:#4B5668;--accent:#0F766E;--on-accent:#FFFFFF;color-scheme:light}}
+:root[data-theme="light"]{--bg:#F6F8FB;--card:#FFFFFF;--line:#D5DCE6;--fg:#0D1117;--muted:#4B5668;--accent:#0F766E;--on-accent:#FFFFFF;color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--ui);margin:0;padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;display:grid;gap:18px}
+h1{font-size:24px;letter-spacing:-.01em;margin:0;font-weight:600;text-wrap:balance}
+.lead{margin:6px 0 0;color:var(--muted);max-width:68ch}
+code{font-family:var(--mono);font-size:.92em}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+button,.sw{font:inherit}
+.tab{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.tab:hover:not([aria-selected="true"]){color:var(--fg)}
+.ctl{display:flex;gap:12px;align-items:center}
+.sw{display:flex;gap:8px;align-items:center;color:var(--muted);cursor:pointer}
+.btn{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+:focus-visible{outline:2px solid var(--t-mpi);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.term{background:var(--t-bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.chrome{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid #1A2230;color:var(--t-dim);font:12.5px var(--mono)}
+.chrome b{color:var(--t-fg);font-weight:500}
+#screen{margin:0;padding:14px 16px 18px;color:var(--t-fg);font:13px/1.5 var(--mono);min-height:392px;overflow-x:auto;white-space:pre;outline:none;font-variant-numeric:tabular-nums}
+#screen:focus-visible{box-shadow:inset 0 0 0 2px var(--t-mpi)}
+.hl{background:var(--t-omp);color:#0A0E14;font-weight:700}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;color:var(--muted);border:0;padding:6px 12px;cursor:pointer;font:inherit}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);font-weight:600}
+.dim{color:var(--t-dim)} .b{font-weight:700;color:#fff}
+.seq{color:var(--t-seq)} .omp{color:var(--t-omp)} .mpi{color:var(--t-mpi)} .hyb{color:var(--t-hyb)}
+.alert{color:var(--t-alert)} .warn{color:var(--t-warn)} .ok{color:var(--t-ok)} .sel{color:var(--t-omp)}
+#screen.plain span{color:inherit;font-weight:inherit}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:12px}
+.card h2{font-size:16px;margin:0;font-weight:600}
+.card p{margin:0;color:var(--muted)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13.5px}
+dt{color:var(--muted)} dd{margin:0}
+.note{font-size:12.5px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>What the <code>tw</code> command animates</h1>
+    <p class="lead">Each tab replays one scene from the Rust CLI (D-11) as it would look in a terminal. Numbers are sample values, not measurements. Switch animations off to see the plain output used when <code>--no-anim</code> is set or output is not a terminal.</p>
+  </header>
+
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="CLI scenes" id="tabs"></div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="CLI style"><button type="button" id="stClassic" aria-pressed="false">Classic</button><button type="button" id="stPanel" aria-pressed="true">Panel</button></div>
+      <label class="sw" for="animToggle"><input type="checkbox" id="animToggle" checked> Animations</label>
+      <button class="btn" id="replay" type="button">Replay</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="term" aria-label="Terminal preview">
+      <div class="chrome"><span id="cmd"><b>$ tw</b></span><span id="hz">&nbsp;</span></div>
+      <pre id="screen" tabindex="0" role="img" aria-label="Terminal output"></pre>
+    </section>
+    <aside class="card" id="spec" aria-live="polite"></aside>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const screen=$('#screen');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const SP=['⠋','⠙','⠹','⠸','⠼','⠴','⠦','⠧','⠇','⠏'];
+const SPARK='▁▂▃▄▅▆▇█';
+let anim=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let token=0, active='banner', menuState=null;
+const c=(k,t)=>`<span class="${k}">${t}</span>`;
+const show=l=>{screen.innerHTML=l.join('\n')};
+const bar=(f,w=30)=>{const n=Math.max(0,Math.min(w,Math.round(f*w)));return '█'.repeat(n)+'░'.repeat(w-n)};
+const fmt=n=>Math.round(n).toLocaleString('en');
+const spark=a=>a.map(v=>SPARK[Math.max(0,Math.min(7,Math.round(v*7)))]).join('');
+
+const SCENES={
+ banner:{label:'Banner',cmd:'tw',hz:'one-off, 600 ms',
+  title:'Start-up banner',what:'The logo is drawn once: one line splits into three strands that meet again at a dot (the anomaly). Any key skips it.',
+  spec:[['Duration','600 ms, drawn column by column'],['Off when','--no-anim, not a terminal, NO_COLOR, TW_REDUCED_MOTION=1'],['CPU cost','one short burst at start-up, nothing afterwards']],
+  plain:['Threadwatch','Same detections, in a fraction of the time.']},
+ doctor:{label:'Doctor',cmd:'tw doctor',hz:'10 Hz spinner',
+  title:'Toolchain check',what:'Each check shows a spinner, then a tick or a cross with the detail. Failures print the fix on the next line.',
+  spec:[['Refresh','10 Hz spinner, one check at a time'],['Off when','not a terminal or --plain: lines print as [ok] / [fail]'],['Why','catches the DLL, MPI and 64-bit problems before any run']],
+  plain:['[ok] gcc            13.2.0 (MSYS2 UCRT64)','[ok] python         3.12, 64-bit','[ok] make           4.4','[ok] mpiexec        MS-MPI found','[ok] mpi4py         importable','[ok] threadwatch.dll v1.0.0 loads','[ok] OpenMP          16 logical, 8 physical cores','all 7 checks passed']},
+ build:{label:'Build',cmd:'tw build',hz:'10 Hz spinner',
+  title:'Build with a spinner',what:'A spinner and elapsed time while make runs; the last compiler lines scroll dimly underneath and vanish on success. On failure the full compiler output is kept.',
+  spec:[['Refresh','10 Hz, last 3 lines of output'],['On failure','spinner stops, full output printed, exit code kept'],['Off when','not a terminal: plain streamed make output']],
+  plain:['make build/threadwatch.dll','gcc -O3 -std=c11 -fopenmp -shared ...','built build/threadwatch.dll in 1.8 s']},
+ test:{label:'Tests',cmd:'tw test --all',hz:'10 Hz progress bar',
+  title:'Test progress and summary',what:'A progress bar driven by pytest’s own percentage, with the current test name beside it. A summary table follows, one row per suite.',
+  spec:[['Source','parses pytest -v lines; mpiexec tests run as a second suite'],['Exit code','equals the combined pytest and mpiexec result'],['Off when','not a terminal: one line per test file, then the summary']],
+  plain:['SDK     12 passed  0 failed  0 skipped  0.9 s','Python  31 passed  0 failed  1 skipped  3.1 s','MPI      4 passed  0 failed  0 skipped  2.4 s','exit code 0']},
+ run:{label:'Live run',cmd:'tw run -d syn_5M --detector mad --mode omp -t 4',hz:'10 Hz',
+  title:'Live run view',what:'One lane per thread shows how the work is shared, with the throughput curve and per-core load. It reads progress.bin read-only, so it cannot change what the run does.',
+  spec:[['Refresh','10 Hz, sleeps between frames (no busy loop)'],['Data','memory-mapped progress counters, one per thread'],['Overhead','target below 2% against a direct run'],['Off when','--no-anim or not a terminal: a final summary line only']],
+  plain:['OMP-4 syn_5M MAD w=256 s=1','done 2.74 s, speedup 3.5x vs C-1, efficiency 88%, F1 0.91 (identical to sequential)']},
+ race:{label:'Race',cmd:'tw race --modes c1,omp4,mpi4,hyb2x2',hz:'10 Hz',
+  title:'Race: modes one after another',what:'Modes run in turn on the same data, never together, so timings stay fair. Each line turns into a result as its run finishes.',
+  spec:[['Order','fixed, always sequential'],['Output','time, speedup versus C-1, efficiency per mode'],['Off when','not a terminal: one result line per mode']],
+  plain:['C-1      9.60 s  1.0x  100%','OMP-4    2.74 s  3.5x   88%','MPI-4    3.10 s  3.1x   77%','HYB-2x2  2.91 s  3.3x   83%']},
+ help:{label:'Help',cmd:'tw help',hz:'static, instant',
+  title:'Help screen',what:'Grouped commands, global options, examples, exit codes and environment variables. Generated from the same definitions that parse the commands, so it cannot drift.',
+  spec:[['Speed','static, under 50 ms, no animation'],['Per command','tw help run is the same as tw run --help'],['Typos','suggests the closest command, exit code 2']],
+  plain:['USAGE  tw <command> [options]','SETUP   doctor build','VERIFY  test','RUN     run race bench','INSPECT results serve version help completions','exit codes: 0 ok, 1 step failed, 2 usage error, 130 cancelled']},
+ menu:{label:'Menus',cmd:'tw run',hz:'on key press',
+  title:'Choice menus (try it)',what:'Arrow keys move, Enter confirms. Click the terminal first if keys do nothing. Menus ask only for parameters you did not pass as flags, and print the equivalent command.',
+  spec:[['Keys','↑ ↓ move · Enter confirm · Esc cancel'],['Defaults','your last choice is preselected'],['Not a terminal','no menu: missing flags are reported by name, exit code 2']],
+  plain:['error: missing required flags: --dataset, --detector, --mode','hint: run in a terminal for menus, or pass the flags (see tw run --help)','exit code 2']}
+};
+
+function header(id){ $('#cmd').innerHTML='<b>$ '+SCENES[id].cmd+'</b>'; $('#hz').textContent=SCENES[id].hz }
+function specCard(id){
+  const s=SCENES[id];
+  $('#spec').innerHTML=`<h2>${s.title}</h2><p>${s.what}</p><dl>${s.spec.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl><dl><dt>Style</dt><dd>${style==='panel'?'Panel: boxed sections, gradient bars, 3-row graphs, key-hint footer':'Classic: flat lines with spinners and simple bars'}</dd></dl><p class="note">Sample values, not measurements.</p>`;
+}
+
+/* ---------- scenes ---------- */
+async function banner(my){
+  const rows=['   ╭───────────╮','───┼───────────┼──●','   ╰───────────╯'];
+  const W=rows[1].length;
+  for(let k=0;k<=W;k++){ if(my!==token)return;
+    const ls=rows.map(r=>{const t=r.slice(0,k);return c('omp',t.replace('●',''))+(t.includes('●')?c('alert','●'):'')});
+    show(['',...ls.map(l=>'  '+l)]); await sleep(600/W);
+  }
+  show(['','  '+c('omp',rows[0]),'  '+c('omp',rows[1].replace('●',''))+c('alert','●')+'   '+c('b','Threadwatch'),'  '+c('omp',rows[2])+'      '+c('dim','Same detections, in a fraction of the time.'),'','  '+c('dim','press any key to skip next time: --no-anim')]);
+}
+async function doctor(my){
+  const items=[['gcc','13.2.0 (MSYS2 UCRT64)'],['python','3.12, 64-bit'],['make','4.4'],['mpiexec','MS-MPI found'],['mpi4py','importable'],['threadwatch.dll','v1.0.0 loads'],['OpenMP','16 logical, 8 physical cores']];
+  const done=[];
+  for(const [n,d] of items){
+    for(let i=0;i<5;i++){ if(my!==token)return; show([...done,c('omp',SP[i%10])+' '+n.padEnd(16)+c('dim','checking…')]); await sleep(100); }
+    done.push(c('ok','✔')+' '+n.padEnd(16)+c('dim',d));
+  }
+  show([...done,'',c('ok','All 7 checks passed.')]);
+}
+async function build(my){
+  const log=['gcc -O3 -std=c11 -fopenmp -c sdk/src/common.c','gcc -O3 -std=c11 -fopenmp -c sdk/src/features.c','gcc -O3 -std=c11 -fopenmp -c sdk/src/zscore.c','gcc -O3 -std=c11 -fopenmp -c sdk/src/mad.c','gcc -O3 -std=c11 -fopenmp -c sdk/src/kmeans.c','gcc -shared -fopenmp -o build/threadwatch.dll *.o'];
+  const t0=performance.now(); let i=0;
+  while(performance.now()-t0<2400){ if(my!==token)return;
+    const el=((performance.now()-t0)/1000).toFixed(1);
+    const k=Math.min(log.length,Math.floor((performance.now()-t0)/400)+1);
+    show([c('b','▸ make build/threadwatch.dll'),c('omp',SP[i++%10])+' Compiling (OpenMP, -O3)… '+c('dim',el+'s'),...log.slice(Math.max(0,k-3),k).map(l=>c('dim','  '+l))]);
+    await sleep(100);
+  }
+  show([c('b','▸ make build/threadwatch.dll'),c('ok','✔')+' built '+c('b','build/threadwatch.dll')+c('dim',' in 1.8 s  (no warnings)')]);
+}
+async function tests(my){
+  const suites=[['SDK',12,0,'0.9'],['Python',31,1,'3.1'],['MPI',4,0,'2.4']];
+  const names=[];
+  ['test_zscore_matches_numpy','test_mad_matches_numpy','test_kmeans_matches_numpy','test_bad_args','test_features_shape','test_progress_counters'].forEach(n=>names.push('tests/python/test_sdk.py::'+n));
+  ['test_deterministic_2_threads','test_deterministic_4_threads','test_deterministic_8_threads'].forEach(n=>names.push('tests/python/test_determinism.py::'+n));
+  ['test_partition_covers_all','test_overlap_rule','test_f1_perfect','test_event_recall'].forEach(n=>names.push('tests/python/test_core.py::'+n));
+  ['test_mpi_equals_c1_q2','test_mpi_equals_c1_q4'].forEach(n=>names.push('tests/mpi/test_mpi_equivalence.py::'+n));
+  const total=48;
+  for(let d=0;d<=total;d+=3){ if(my!==token)return;
+    const f=Math.min(1,d/total), nm=names[Math.min(names.length-1,Math.floor(f*names.length))];
+    show([c('b','▸ pytest + mpiexec'),'',c('omp',bar(f))+' '+String(Math.round(f*100)).padStart(3)+'%  '+c('dim',d+'/'+total),c('dim','  '+nm+' PASSED')]); await sleep(100);
+  }
+  show([c('b','▸ pytest + mpiexec'),'',c('ok','✔')+' 48 tests collected, 47 passed, 1 skipped, 0 failed','',c('dim','  Suite    Passed  Failed  Skipped    Time'),...suites.map(s=>'  '+s[0].padEnd(8)+String(s[1]).padStart(6)+'  '+String(0).padStart(6)+'  '+String(s[2]).padStart(7)+'  '+(s[3]+' s').padStart(6)),'',c('dim','  exit code 0')]);
+}
+function runFrame(m,f,hist,t,done){
+  const N=5000000, th=m.threads;
+  const lanes=[];
+  for(let k=0;k<th;k++){const lf=Math.min(1,f*(1-0.035*k));lanes.push('  '+c('dim','T'+k)+' '+c(m.cls,bar(lf,22))+' '+fmt(lf*N/th).padStart(9))}
+  const cores='▇▇▇▇'.slice(0,th).split('').map((_,i)=>SPARK[done?0:6+(Math.sin(t*3+i)>0?1:0)>7?7:6+(Math.sin(t*3+i)>0?1:0)]);
+  const rest=Array(8-th).fill(SPARK[0]);
+  return [
+   ' '+c(m.cls,m.mk)+' '+c('b',m.id)+c('dim','  ·  syn_5M  ·  MAD  ·  w=256 s=1')+'      '+c('dim',(t).toFixed(1)+' s'),
+   ' '+c(m.cls,bar(f,34))+' '+String(Math.round(f*100)).padStart(3)+'%  '+fmt(f*N)+' / '+fmt(N)+' windows','',
+   ' '+c('dim','Throughput ')+c(m.cls,spark(hist))+'  '+(done?'—':(N/(9.6/m.speed)/1e6).toFixed(2)+' M samples/s'),'',
+   ' '+c('dim','Threads'),...lanes,'',
+   ' '+c('dim','Cores   ')+c(m.cls,cores.join(' '))+' '+c('dim',rest.join(' '))+c('dim','   (8 cores)')
+  ];
+}
+const MODES={c1:{id:'C-1',mk:'●',cls:'seq',threads:1,speed:1},omp4:{id:'OMP-4',mk:'▲',cls:'omp',threads:4,speed:3.5},mpi4:{id:'MPI-4',mk:'◆',cls:'mpi',threads:4,speed:3.1},hyb:{id:'HYB-2×2',mk:'▼',cls:'hyb',threads:4,speed:3.3}};
+async function run(my){
+  const m=MODES.omp4, total=9.6/m.speed, play=4.0, hist=[];
+  const t0=performance.now();
+  for(;;){ if(my!==token)return;
+    const el=(performance.now()-t0)/1000, f=Math.min(1,el/play), t=f*total;
+    hist.push(f>=1?0:0.78+0.12*Math.sin(el*5)); if(hist.length>24)hist.shift();
+    show(runFrame(m,f,hist,t,f>=1));
+    if(f>=1)break; await sleep(100);
+  }
+  const sp=9.6/total, ef=sp/m.threads*100;
+  show([...runFrame(m,1,hist,total,true),'',c('ok','✔')+' done '+c('b',total.toFixed(2)+' s')+' · speedup '+c('b',sp.toFixed(1)+'x')+' vs C-1 · efficiency '+c('b',ef.toFixed(0)+'%'),'  F1 0.91, '+c('ok','identical to sequential')]);
+}
+async function race(my){
+  const list=[MODES.c1,MODES.omp4,MODES.mpi4,MODES.hyb], res=[];
+  for(const m of list){
+    const total=9.6/m.speed, t0=performance.now();
+    for(;;){ if(my!==token)return;
+      const f=Math.min(1,(performance.now()-t0)/1100);
+      show([c('b','▸ race on syn_5M · MAD · modes run one after another'),'',...res,' '+c(m.cls,m.mk)+' '+m.id.padEnd(8)+c(m.cls,bar(f,24))+' '+String(Math.round(f*100)).padStart(3)+'%']);
+      if(f>=1)break; await sleep(100);
+    }
+    const sp=9.6/total;
+    res.push(' '+c(m.cls,m.mk)+' '+m.id.padEnd(8)+(total.toFixed(2)+' s').padStart(8)+'  '+(sp.toFixed(1)+'x').padStart(5)+'  '+(Math.round(sp/m.threads*100)+'%').padStart(5)+'  '+c('ok','✔'));
+  }
+  show([c('b','▸ race on syn_5M · MAD · modes run one after another'),'',c('dim','   mode          time  speedup  effic.'),...res,'',c('dim','  speedup and efficiency are against C-1 (T1)')]);
+}
+
+/* ---------- interactive menu ---------- */
+const STEPS=[
+ {k:'Dataset',opts:[['syn_5M','5,000,000 samples · synthetic · labelled'],['syn_10M','10,000,000 samples · synthetic · labelled'],['syn_20M','20,000,000 samples · synthetic · labelled'],['nab_cpu_utc2','4,032 samples · NAB real server metric · labelled']]},
+ {k:'Detector',opts:[['Rolling z-score','C, OpenMP'],['Rolling MAD','C, OpenMP'],['K-Means distance','C, OpenMP'],['Isolation Forest','C features + scikit-learn']]},
+ {k:'Mode',opts:[['PY-SEQ','Python baseline'],['C-1','C, 1 thread (reference T1)'],['OMP-p','OpenMP threads'],['MPI-q','MPI processes'],['HYB-q×p','MPI + OpenMP']]},
+ {k:'Threads',opts:[['1',''],['2',''],['4',''],['8','physical cores'],['16','logical cores']]}
+];
+function menuInit(){menuState={step:0,sel:[0,1,2,2],picked:[],done:false,confirm:0}; style==='panel'?pMenuDraw():menuDraw()}
+function menuDraw(){
+  const s=menuState, L=[c('dim','┌ ')+c('b',' tw run'),c('dim','│')];
+  s.picked.forEach((v,i)=>{L.push(c('ok','◇')+'  '+STEPS[i].k.padEnd(10)+c('b',v));});
+  if(s.step<STEPS.length){
+    const st=STEPS[s.step]; L.push(c('sel','◆')+'  '+c('b',st.k));
+    st.opts.forEach((o,i)=>{const on=i===s.sel[s.step];L.push(c('dim','│')+'  '+(on?c('sel','● '+o[0].padEnd(18)):c('dim','○ ')+o[0].padEnd(18))+c('dim',o[1]))});
+    L.push(c('dim','│'),c('dim','└  ↑↓ move · Enter confirm'));
+  } else if(!s.done){
+    const [d,de,mo,th]=s.picked, flag={'Rolling z-score':'zscore','Rolling MAD':'mad','K-Means distance':'kmeans','Isolation Forest':'iforest'}[de], mf=mo.split('-')[0].toLowerCase().replace('py','py');
+    L.push(c('dim','│'),c('ok','◇')+'  '+c('b','Summary'),c('dim','│')+'  '+d+' · '+de+' · '+mo.replace('p',th).replace('q',th)+' · w=256 · s=1',c('dim','│')+'  Equivalent: '+c('omp','tw run -d '+d+' --detector '+flag+' --mode '+mf+' -t '+th),c('dim','│'),c('sel','◆')+'  Start the run?  '+(s.confirm===0?c('sel','● Yes'):c('dim','○ Yes'))+'  '+(s.confirm===1?c('sel','● No'):c('dim','○ No')),c('dim','└  ←→ choose · Enter confirm'));
+  } else {
+    L.push(c('dim','│'),c(s.confirm===0?'ok':'warn',s.confirm===0?'◇  Starting… (the live run view would open here)':'◇  Cancelled, nothing was started (exit code 130)'),c('dim','└  press Replay to try again'));
+  }
+  show(L);
+}
+screen.addEventListener('keydown',e=>{
+  if(active!=='menu'||!anim||!menuState)return; const s=menuState;
+  const key=e.key; let used=true;
+  if(s.done){used=false}
+  else if(s.step<STEPS.length){
+    const n=STEPS[s.step].opts.length;
+    if(key==='ArrowDown')s.sel[s.step]=(s.sel[s.step]+1)%n;
+    else if(key==='ArrowUp')s.sel[s.step]=(s.sel[s.step]+n-1)%n;
+    else if(key==='Enter'){s.picked.push(STEPS[s.step].opts[s.sel[s.step]][0]);s.step++}
+    else if(key==='Escape'){s.done=true;s.confirm=1}
+    else used=false;
+  } else {
+    if(key==='ArrowLeft')s.confirm=0; else if(key==='ArrowRight')s.confirm=1;
+    else if(key==='Enter')s.done=true; else if(key==='Escape'){s.done=true;s.confirm=1} else used=false;
+  }
+  if(used){e.preventDefault();style==='panel'?pMenuDraw():menuDraw()}
+});
+
+
+/* ---------- PANEL style engine ---------- */
+let style='panel';
+const S=(t,k='')=>[t,k];
+const GRAD=f=>{const a=[45,212,191],b=[96,165,250];return '#'+a.map((x,i)=>Math.round(x+(b[i]-x)*Math.max(0,Math.min(1,f))).toString(16).padStart(2,'0')).join('')};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const htmlSeg=sg=>sg.map(([t0,k])=>{const t=esc(t0);return !k?t:k[0]==='#'?`<span style="color:${k}">${t}</span>`:`<span class="${k}">${t}</span>`}).join('');
+const vlen=sg=>sg.reduce((n,x)=>n+x[0].length,0);
+const clip=(sg,k)=>{const o=[];let n=0;for(const [t,c2] of sg){if(n>=k)break;o.push([t.slice(0,k-n),c2]);n+=t.length}return o};
+const pad=(sg,n)=>{const l=vlen(sg);return l>=n?clip(sg,n):[...sg,S(' '.repeat(n-l))]};
+const lr=(a,b,n)=>{const g=Math.max(1,n-vlen(a)-vlen(b));return [...a,S(' '.repeat(g)),...b]};
+const gbar=(f,w,col)=>{const n=Math.max(0,Math.min(w,Math.round(f*w)));const o=[];for(let i=0;i<n;i++)o.push(['█',col||GRAD(w>1?i/(w-1):0)]);if(w>n)o.push(['░'.repeat(w-n),'dim']);return o};
+function box(title,rows,w=72,bc='dim'){
+  const inner=w-4;
+  const top=title?[S('╭─ ',bc),S(title,'b'),S(' '+'─'.repeat(Math.max(0,w-5-title.length))+'╮',bc)]:[S('╭'+'─'.repeat(w-2)+'╮',bc)];
+  const body=rows.map(r=>[S('│ ',bc),...pad(r,inner),S(' │',bc)]);
+  return [top,...body,[S('╰'+'─'.repeat(w-2)+'╯',bc)]];
+}
+function beside(a,b,gap=0){
+  const n=Math.max(a.length,b.length), wa=vlen(a[0]), wb=vlen(b[0]), out=[];
+  for(let i=0;i<n;i++)out.push([...(a[i]||[S(' '.repeat(wa))]),...(gap?[S(' '.repeat(gap))]:[]),...(b[i]||[S(' '.repeat(wb))])]);
+  return out;
+}
+const emit=lines=>show(lines.map(htmlSeg));
+const blank=[S('')];
+
+async function pBanner(my){
+  const w=50,inner=w-4;
+  const strands=[...'▰▰▰▰▰'].map((ch,i)=>S(ch,GRAD(i/4)));
+  const r1=lr([...strands,S('●','alert'),S(' THREADWATCH','b')],[S('v1.0.0','dim')],inner);
+  const r2=[S('Same detections, in a fraction of the time.','dim')];
+  const full=box('',[r1,r2],w,'omp');
+  for(let k=0;k<=w;k+=2){ if(my!==token)return; emit([blank,...full.map(l=>clip(l,k))]); await sleep(600/(w/2)); }
+  emit([blank,...full,blank,[S('  Run '),S('tw','omp'),S(' for the menu · '),S('tw help','omp'),S(' for commands','')]]);
+}
+async function pDoctor(my){
+  const items=[['gcc','13.2.0 (MSYS2 UCRT64)',12],['python','3.12, 64-bit',31],['make','4.4',9],['mpiexec','MS-MPI found',44],['mpi4py','importable',63],['threadwatch.dll','v1.0.0 loads',18],['OpenMP','16 logical, 8 physical',5]];
+  const rows=[];
+  const row=(ic,k,n,d,ms)=>[S(ic,k),S(' '+n.padEnd(16)),S(d.padEnd(26),'dim'),S(ms,'dim')];
+  for(const [n,d,ms] of items){
+    for(let i=0;i<5;i++){ if(my!==token)return; emit([blank,...box('Toolchain',[...rows,row(SP[i%10],'omp',n,'checking…','')],64)]); await sleep(100); }
+    rows.push(row('✔','ok',n,d,(ms+' ms').padStart(8)));
+  }
+  emit([blank,...box('Toolchain',[...rows,blank,[S('7/7 checks passed','ok')]],64)]);
+}
+async function pBuild(my){
+  const files=['common.c','features.c','zscore.c','mad.c','kmeans.c','link threadwatch.dll'];
+  const t0=performance.now(); let i=0;
+  for(;;){ if(my!==token)return;
+    const ms=performance.now()-t0, f=Math.min(1,ms/2400), cur=Math.floor(f*files.length);
+    const rows=[lr([S('Compiling ','b'),...gbar(f,32),S(' '+String(Math.round(f*100)).padStart(3)+'%')],[S((ms/1000).toFixed(1)+'s','dim')],60),blank,
+      ...files.map((n,k)=>k<cur?[S('✔ ','ok'),S(n,'dim')]:k===cur&&f<1?[S(SP[i%10]+' ','omp'),S(n)]:[S('· ','dim'),S(n,'dim')])];
+    emit([blank,...box('Build · make build/threadwatch.dll',rows,64)]); i++;
+    if(f>=1)break; await sleep(100);
+  }
+  emit([blank,...box('Build · make build/threadwatch.dll',[[S('✔ Built ','ok'),S('build/threadwatch.dll','b')],[S('1.8 s · -O3 -fopenmp · no warnings','dim')]],64)]);
+}
+async function pTests(my){
+  const suites=[['SDK',12,0,'0.9'],['Python',32,1,'3.1'],['MPI',4,0,'2.4']];
+  const tot=48; let doneN=0; const finished=[];
+  const draw=(cur,f)=>{
+    const rows=suites.map((s,k)=>{
+      if(k<finished.length)return [S('✔ ','ok'),S(s[0].padEnd(8)),...gbar(1,18),S(`  ${s[1]}/${s[1]}`.padEnd(9)),S(s[3]+' s','dim')];
+      if(k===cur)return [S(SP[Math.floor(performance.now()/100)%10]+' ','omp'),S(s[0].padEnd(8)),...gbar(f,18),S(`  ${Math.round(f*s[1])}/${s[1]}`.padEnd(9))];
+      return [S('· ','dim'),S(s[0].padEnd(8),'dim'),...gbar(0,18),S('  0/'+s[1],'dim')];
+    });
+    const all=(doneN+(cur<suites.length?Math.round(f*suites[cur][1]):0))/tot;
+    return [blank,...box('Tests · pytest + mpiexec',[...rows,blank,[S('Overall ','b'),...gbar(all,30),S(' '+Math.round(all*100)+'%')]],64)];
+  };
+  for(let k=0;k<suites.length;k++){
+    const t0=performance.now(), dur=900+suites[k][1]*20;
+    for(;;){ if(my!==token)return; const f=Math.min(1,(performance.now()-t0)/dur); emit(draw(k,f)); if(f>=1)break; await sleep(100); }
+    finished.push(k); doneN+=suites[k][1];
+  }
+  emit([blank,...box('Tests · pytest + mpiexec',[...suites.map(s=>[S(s[2]?'✔ ':'✔ ','ok'),S(s[0].padEnd(8)),...gbar(1,18),S(`  ${s[1]} passed`.padEnd(14)),S(s[2]?s[2]+' skipped':'','warn')]),blank,[S('✔ 48 collected · 47 passed · 1 skipped · 0 failed','ok')],[S('exit code 0','dim')]],64)]);
+}
+function pRunFrame(m,f,hist,t,done){
+  const N=5000000, th=m.threads;
+  const head=box(m.id+' · live run',[
+    lr([S(m.mk+' ',m.cls),S(m.id,'b'),S('  syn_5M · MAD · w=256 s=1','dim')],[S(t.toFixed(1)+' s','dim')],68),
+    [...gbar(f,46),S(' '+String(Math.round(f*100)).padStart(3)+'%  '),S(((f*N)/1e6).toFixed(2)+'M / 5.00M','dim')]
+  ],72,m.cls==='seq'?'dim':m.cls);
+  const lanes=[];for(let k=0;k<th;k++){const lf=Math.min(1,f*(1-0.035*k));lanes.push([S('T'+k,'dim'),S(' '),...gbar(lf,14),S(' '+((lf*N/th)/1e6).toFixed(2)+'M','dim')])}
+  const left=box('Threads',lanes,34);
+  const cols=30, vals=[...Array(Math.max(0,cols-hist.length)).fill(0),...hist.slice(-cols)];
+  const chart=[0,1,2].map(r=>vals.map((v,i)=>[' ▁▂▃▄▅▆▇█'[Math.max(0,Math.min(8,Math.round(v*24)-(2-r)*8))],GRAD(i/(cols-1))]));
+  const right=box('Throughput',[...chart,[S(done?'—':(N/(9.6/m.speed)/1e6).toFixed(2)+' M samples/s','b')]],38);
+  const cores=[];
+  for(let r=0;r<2;r++){const row=[];for(let c4=0;c4<4;c4++){const i=r*4+c4,busy=!done&&i<th,ld=busy?0.86+0.1*Math.sin(t*3+i):0.05;row.push(S('C'+i+' ','dim'),...gbar(ld,6,busy?undefined:'#3A4558'),S(' '+String(Math.round(ld*100)).padStart(2)+'%  ','dim'))}cores.push(row)}
+  return [...head,...beside(left,right),...box('Cores',cores,72),[S('  q quit   p pause   d details      reading progress.bin (read-only)','dim')]];
+}
+async function pRun(my){
+  const m=MODES.omp4,total=9.6/m.speed,play=4,hist=[],t0=performance.now();
+  for(;;){ if(my!==token)return;
+    const el=(performance.now()-t0)/1000,f=Math.min(1,el/play),t=f*total;
+    hist.push(f>=1?0:0.78+0.12*Math.sin(el*5)); if(hist.length>30)hist.shift();
+    emit(pRunFrame(m,f,hist,t,f>=1)); if(f>=1)break; await sleep(100);
+  }
+  const sp=9.6/total,ef=sp/m.threads*100;
+  emit([...pRunFrame(m,1,hist,total,true).slice(0,-1),...box('Result',[[S('✔ ','ok'),S('done '),S(total.toFixed(2)+' s','b'),S(' · speedup '),S(sp.toFixed(1)+'x','b'),S(' vs C-1 · efficiency '),S(ef.toFixed(0)+'%','b')],[S('F1 0.91, '),S('identical to sequential','ok')]],72,'ok')]);
+}
+async function pRace(my){
+  const list=[MODES.c1,MODES.omp4,MODES.mpi4,MODES.hyb],res=[];
+  const hdr=[S('  '+'Mode'.padEnd(9)+'Time'.padStart(8)+'Speedup'.padStart(9)+'  '+'Relative speed'.padEnd(18)+'Eff.','dim')];
+  const title='Race · syn_5M · MAD · one after another';
+  for(const m of list){
+    const total=9.6/m.speed,t0=performance.now();
+    for(;;){ if(my!==token)return;
+      const f=Math.min(1,(performance.now()-t0)/1100);
+      emit([blank,...box(title,[hdr,...res,[S(m.mk+' ',m.cls),S(m.id.padEnd(9)),S('running'.padStart(8),'dim'),S(' '.repeat(9)),S('  '),...gbar(f,18,GRAD(0.5)),S(' '+Math.round(f*100)+'%','dim')]],64)]);
+      if(f>=1)break; await sleep(100);
+    }
+    const sp=9.6/total;
+    res.push([S(m.mk+' ',m.cls),S(m.id.padEnd(9),'b'),S((total.toFixed(2)+' s').padStart(8)),S((sp.toFixed(1)+'x').padStart(9)),S('  '),...gbar(sp/4,18),S(' '+String(Math.round(sp/m.threads*100)).padStart(3)+'% '),S('✔','ok')]);
+  }
+  emit([blank,...box(title,[hdr,...res,blank,[S('speedup and efficiency are against C-1 (T1)','dim')]],64)]);
+}
+function pMenuDraw(){
+  const s=menuState, L=[blank];
+  const crumbs=[];STEPS.forEach((st,i)=>{crumbs.push(i<s.picked.length?S(st.k+' '+s.picked[i],'ok'):i===s.step?S(st.k,'b'):S(st.k,'dim'));if(i<STEPS.length-1)crumbs.push(S('  ›  ','dim'))});
+  L.push(crumbs,blank);
+  if(s.step<STEPS.length){
+    const st=STEPS[s.step], rows=st.opts.map((o,i)=>{const on=i===s.sel[s.step];return on?[S(('▸ '+o[0]).padEnd(20)+o[1].padEnd(34),'hl')]:[S('  '+o[0].padEnd(18),''),S(o[1],'dim')]});
+    L.push(...box('tw run · '+st.k,rows,60,'omp'),[S('  ↑↓ move · Enter confirm · Esc cancel','dim')]);
+  } else if(!s.done){
+    const [d,de,mo,th]=s.picked, flag={'Rolling z-score':'zscore','Rolling MAD':'mad','K-Means distance':'kmeans','Isolation Forest':'iforest'}[de], mf=mo.split('-')[0].toLowerCase();
+    L.push(...box('Summary',[[S(d+' · '+de+' · '+mo.replace('p',th).replace('q',th)+' · w=256 · s=1')],blank,[S('Same run later:','dim')],[S('tw run -d '+d+' --detector '+flag+' --mode '+mf+' -t '+th,'omp')],blank,[S(' Start ',s.confirm===0?'hl':'dim'),S('   '),S(' Cancel ',s.confirm===1?'hl':'dim')]],72,'omp'),[S('  ←→ choose · Enter confirm','dim')]);
+  } else {
+    L.push(...box('tw run',[[s.confirm===0?S('✔ Starting… the live run view opens here','ok'):S('Cancelled, nothing was started (exit code 130)','warn')],[S('press Replay to try again','dim')]],60,s.confirm===0?'ok':'warn'));
+  }
+  emit(L);
+}
+async function pHelp(my){
+  const g=(t)=>[S(t,'omp')];
+  const cmd=(n,d)=>[S('  '+n.padEnd(13),'b'),S(d,'dim')];
+  const top=box('',[lr([S('▰▰▰▰▰','#2DD4BF'),S('●','alert'),S(' Threadwatch CLI','b')],[S('tw 1.0.0','dim')],68),[S('Same detections, in a fraction of the time.','dim')]],72,'omp');
+  const body=[g('USAGE'),[S('  tw <command> [options]      '),S('run with no command for a menu','dim')],blank,
+    g('SETUP'),cmd('doctor','Check gcc, Python 64-bit, make, MPI, the DLL'),cmd('build','Build threadwatch.dll with make'),blank,
+    g('VERIFY'),cmd('test','Run the SDK, Python and MPI tests'),blank,
+    g('RUN'),cmd('run','One detection run with a live view'),cmd('race','Several modes one after another'),cmd('bench','Full benchmark campaign (quiet while timing)'),blank,
+    g('INSPECT'),cmd('results','Print summary tables'),cmd('serve','Start the web dashboard'),cmd('version','CLI, DLL and package versions'),cmd('help','This screen, or help for one command'),cmd('completions','Shell completions'),blank,
+    g('GLOBAL'),[S('  --no-anim  --plain  --json  --yes  -q  -h','dim')],blank,
+    g('EXIT CODES'),[S('  0 ok · 1 step failed · 2 usage error · 130 cancelled','dim')]];
+  for(let k=1;k<=body.length;k++){ if(my!==token)return; emit([blank,...top,...body.slice(0,k)]); await sleep(k<4?60:25); }
+}
+async function cHelp(my){
+  const g=t=>c('omp',t), cm=(n,d)=>'  '+c('b',n.padEnd(13))+c('dim',d);
+  show(['',c('b','Threadwatch CLI')+c('dim','  (tw 1.0.0)'),c('dim','Same detections, in a fraction of the time.'),'',g('USAGE'),'  tw <command> [options]','',g('SETUP'),cm('doctor','Check the toolchain'),cm('build','Build threadwatch.dll'),'',g('VERIFY'),cm('test','Run the tests'),'',g('RUN'),cm('run','One run with a live view'),cm('race','Several modes in turn'),cm('bench','Benchmark campaign'),'',g('INSPECT'),cm('results','Summary tables'),cm('serve','Web dashboard'),cm('version','Versions'),cm('help','This screen'),cm('completions','Shell completions'),'',g('EXIT CODES'),c('dim','  0 ok · 1 step failed · 2 usage error · 130 cancelled')]);
+}
+const PFNS={banner:pBanner,doctor:pDoctor,build:pBuild,test:pTests,run:pRun,race:pRace,help:pHelp};
+
+/* ---------- control ---------- */
+const FNS={banner,doctor,build,test:tests,run,race,help:cHelp};
+function plainShow(id){screen.classList.add('plain');show(SCENES[id].plain)}
+function play(id){
+  active=id; const my=++token; header(id); specCard(id);
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.id===id));
+  if(!anim){plainShow(id);return}
+  screen.classList.remove('plain');
+  if(id==='menu'){menuInit();screen.focus({preventScroll:true});return}
+  (style==='panel'?PFNS:FNS)[id](my);
+}
+const tabs=$('#tabs');
+Object.keys(SCENES).forEach(id=>{
+  const b=document.createElement('button');b.className='tab';b.type='button';b.role='tab';b.dataset.id=id;b.textContent=SCENES[id].label;
+  b.addEventListener('click',()=>play(id)); tabs.appendChild(b);
+});
+$('#replay').addEventListener('click',()=>play(active));
+const tgl=$('#animToggle'); tgl.checked=anim;
+tgl.addEventListener('change',()=>{anim=tgl.checked;play(active)});
+function setStyle(v){style=v;$('#stClassic').setAttribute('aria-pressed',v==='classic');$('#stPanel').setAttribute('aria-pressed',v==='panel');play(active)}
+$('#stClassic').addEventListener('click',()=>setStyle('classic'));
+$('#stPanel').addEventListener('click',()=>setStyle('panel'));
+play('banner');
+</script>
+
+</body></html>
