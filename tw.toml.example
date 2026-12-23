@@ -1,0 +1,12 @@
+# Copy to tw.toml in the project folder. Every key is optional; these are the defaults.
+# python      = "C:\\Users\\you\\...\\Threadwatch\\.venv\\Scripts\\python.exe"   # default: .venv, then PATH
+# mpiexec     = "C:\\Program Files\\Microsoft MPI\\Bin\\mpiexec.exe"             # default: PATH
+# msys2_root  = "C:\\msys64"      # Windows: `make` and `gcc` run through its UCRT64 shell (tw build)
+# make        = "make"            # non-Windows or custom make
+data_root = "data/series"
+runs_root = "runs"
+results   = "experiments/out/results.csv"
+window    = 256
+stride    = 1
+port      = 8000
+slow_cap  = 2000000   # PY-SEQ and Isolation Forest above this many samples ask for confirmation

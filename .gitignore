@@ -9,3 +9,6 @@ runs/
 .pytest_cache/
 .vscode/
 experiments/pseudo_db/
+crates/tw-cli/target/
+tw.exe
+tw.toml

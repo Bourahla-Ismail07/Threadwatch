@@ -6,6 +6,7 @@ or slows a run (a reconnecting client resumes from `Last-Event-ID`).
 from __future__ import annotations
 
 import csv
+import gc
 import json
 import re
 import shutil
@@ -18,7 +19,7 @@ from collections import OrderedDict
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, sleep
 from typing import Callable, Dict, List, Literal, Optional, Tuple
 
 import numpy as np
@@ -27,7 +28,22 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from threadwatch.mpi.driver import accepts_out, logical_cores, sdk_compute
 from .monitor import Monitor, slot_blocks
 
-DETECTORS = ("zscore", "mad", "kmeans")
+
+def _remove_dir(path: Path, tries: int = 40) -> None:
+    """Delete a run directory. Windows cannot delete a file that is still memory-mapped, so after the
+    maps are dropped retry briefly (the monitor thread may hold a reference for a few ms)."""
+    for _ in range(tries):
+        try:
+            shutil.rmtree(path)
+            return
+        except FileNotFoundError:
+            return
+        except OSError:
+            gc.collect()
+            sleep(0.05)
+    shutil.rmtree(path, ignore_errors=True)
+
+DETECTORS = ("zscore", "mad", "kmeans", "iforest")
 NAME_RE = re.compile(r"^[A-Za-z0-9_.-]+$")
 
 
@@ -57,7 +73,7 @@ class Settings:
 class RunRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     dataset: str
-    detector: Literal["zscore", "mad", "kmeans"] = "mad"
+    detector: Literal["zscore", "mad", "kmeans", "iforest"] = "mad"
     mode: Literal["PY-SEQ", "C-1", "OMP", "MPI", "HYB"]
     threads: int = Field(1, ge=1, le=256)
     ranks: int = Field(1, ge=1, le=256)
@@ -220,6 +236,15 @@ class DataStore:
         idx = np.linspace(0, len(y), cols, endpoint=False).astype(np.int64)
         return np.flatnonzero(np.maximum.reduceat(y, idx) > 0).tolist()
 
+    def iforest(self, name: str, x):
+        """Isolation Forest fitted once per series (cached in memory)."""
+        with self._lock:
+            key = ("iforest", name, self.cfg.w, self.cfg.s)
+            if key not in self._thr:
+                from .iforest import fit_on_series
+                self._thr[key] = fit_on_series(x, self.cfg.w, self.cfg.s)
+            return self._thr[key]
+
     def threshold(self, engine, name, x, detector, w, s, model) -> float:
         """(1 - rho) quantile of the scores of a sample of windows; computed once per (dataset, detector)."""
         key = (name, detector, w, s)
@@ -253,6 +278,7 @@ class Run:
         self.error: Optional[dict] = None
         self.scores: Optional[np.ndarray] = None
         self.dir = mgr.cfg.runs_root / self.id
+        self.keep_dir = False                      # the runner (D-11) keeps progress.bin for its parent process
         self._on_finish: Optional[Callable[[], None]] = None
 
     def _finish(self, ev: dict) -> None:
@@ -284,7 +310,7 @@ class Run:
     # ------------------------------------------------------------------
     def execute(self) -> None:
         cfg, req = self.mgr.cfg, self.req
-        monitor = None
+        monitor = progress = scores = None
         try:
             w, s = cfg.w, cfg.s
             x, y = self.mgr.store.open(req.dataset)
@@ -293,9 +319,13 @@ class Run:
                 raise ApiError(400, "too_short", f"series has {n} samples, window is {w}")
             nw = (n - w) // s + 1
             slots = req.ranks * req.threads
-            engine = self.mgr.py_engine if req.mode == "PY-SEQ" else self.mgr.engine
-            model = self.mgr.store.model(req.dataset) if req.detector == "kmeans" else None
-            thr = self.mgr.store.threshold(self.mgr.engine, req.dataset, x, req.detector, w, s, model)
+            forest = req.detector == "iforest"          # features in C, scoring in scikit-learn: one counter (slot 0)
+            if forest:
+                slots = 1
+            engine = (self.mgr.if_engine if forest else self.mgr.py_engine if req.mode == "PY-SEQ" else self.mgr.engine)
+            model = (self.mgr.store.model(req.dataset) if req.detector == "kmeans"
+                     else self.mgr.store.iforest(req.dataset, x) if forest else None)
+            thr = self.mgr.store.threshold(engine if forest else self.mgr.engine, req.dataset, x, req.detector, w, s, model)
             strip = self.mgr.store.strip(req.dataset, x)
 
             self.dir.mkdir(parents=True, exist_ok=True)
@@ -305,7 +335,7 @@ class Run:
             if req.ranks > 1 and req.inputMode == "scatter":
                 live = False                      # scatter: rank 0 fills the score buffer after the gather
 
-            blocks = slot_blocks(n, w, s, req.ranks, req.threads) if req.mode != "PY-SEQ" else [(0, nw)]
+            blocks = slot_blocks(n, w, s, req.ranks, req.threads) if (req.mode != "PY-SEQ" and not forest) else [(0, nw)]
             self.emit({"type": "start", "mode": self.label, "blocks": blocks, "kind": req.mode, "ranks": req.ranks,
                        "threads": req.threads, "inputMode": req.inputMode, "detector": req.detector, "dataset": req.dataset,
                        "n": n, "nw": nw, "w": w, "s": s, "threshold": thr, "slots": slots,
@@ -317,7 +347,9 @@ class Run:
             monitor.start()
             t0 = perf_counter()
             if req.ranks == 1:
-                _, dll_ms = engine.compute(req.detector, x, w, s, req.threads, progress=progress, out=scores, model=model)
+                # compute() returns its `out` array (the memmap): keep only dll_ms, a lingering name would keep
+                # scores.f32 mapped and Windows could not delete the run directory
+                dll_ms = engine.compute(req.detector, x, w, s, req.threads, progress=progress, out=scores, model=model)[1]
                 ms = (perf_counter() - t0) * 1000.0
                 extra = {"dllMs": dll_ms}
             else:
@@ -327,6 +359,9 @@ class Run:
             scores.flush()
             monitor.stop()
             self.result = self._summarise(x, y, scores, n, nw, ms, monitor, extra)
+            progress = scores = monitor = None         # drop the memory maps: Windows cannot delete a mapped file
+            if not self.keep_dir:
+                _remove_dir(self.dir)                  # remove BEFORE "done": clients never see a stale run directory
             self._finish({"type": "done", "mode": self.label, "result": self.result})
         except ApiError as e:
             self._fail(monitor, e.code, e.message)
@@ -335,7 +370,9 @@ class Run:
         finally:
             self.done.set()
             self.log.close()
-            shutil.rmtree(self.dir, ignore_errors=True)      # no stale run directories
+            progress = scores = monitor = None
+            if not self.keep_dir:
+                _remove_dir(self.dir)                            # no stale run directories (error path)
 
     def _fail(self, monitor, code, message):
         if monitor is not None:
@@ -398,6 +435,8 @@ class RunManager:
         self.cfg = settings or Settings()
         self.engine = engine or SdkEngine()
         self.py_engine = py_engine or PyEngine()
+        from .iforest import IForestEngine
+        self.if_engine = IForestEngine()
         self.store = DataStore(self.cfg)
         self.runs: "OrderedDict[str, Run]" = OrderedDict()
         self.races: "OrderedDict[str, object]" = OrderedDict()
@@ -415,6 +454,9 @@ class RunManager:
 
     def validate(self, req: RunRequest) -> None:
         self.store.open(req.dataset)
+        if req.detector == "iforest":
+            if req.mode == "PY-SEQ" or req.ranks > 1:
+                raise ApiError(400, "unsupported", "Isolation Forest runs as C-1 or OMP-p (scikit-learn is not distributed over MPI ranks)")
         if req.detector == "kmeans":
             if req.mode == "PY-SEQ":
                 raise ApiError(400, "unsupported", "PY-SEQ live view supports zscore and mad")
