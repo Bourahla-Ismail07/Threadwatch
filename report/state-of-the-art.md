@@ -7,7 +7,7 @@
 | [1] | J. Blázquez-García, A. Conde, U. Mori, J. A. Lozano. *A review on outlier/anomaly detection in time series data.* ACM Computing Surveys 54(3), 2021 (arXiv:2002.04236). | Families of detectors, vocabulary |
 | [2] | F. T. Liu, K. M. Ting, Z.-H. Zhou. *Isolation Forest.* IEEE ICDM 2008, pp. 413-422. | Detector 4 |
 | [3] | A. Lavin, S. Ahmad. *Evaluating real-time anomaly detection algorithms: the Numenta Anomaly Benchmark.* IEEE ICMLA 2015 (arXiv:1510.03336). | Real dataset (NAB), evaluation practice |
-| [4] | S. Su, Y. Niu, Y. Li, W. Chen, D. Pei. *Robust anomaly detection for multivariate time series through stochastic recurrent neural network (OmniAnomaly).* ACM KDD 2019. | Real dataset (SMD) |
+| [4] | Y. Su, Y. Zhao, C. Niu, R. Liu, W. Sun, D. Pei. *Robust anomaly detection for multivariate time series through stochastic recurrent neural network (OmniAnomaly).* ACM KDD 2019. | Real dataset (SMD) |
 | [5] | A. H. Karp, H. P. Flatt. *Measuring parallel processor performance.* Communications of the ACM 33(5), 1990, pp. 539-543. (Amdahl's law: G. M. Amdahl, AFIPS 1967.) | Speedup, efficiency, serial fraction |
 | [6] | J. Zhang, D. Nikovski, T. Nakamura. *GPU-APUMPEDI: a parallel algorithm for computing approximate pan matrix profiles of time series.* Int. Conf. on Time Series and Forecasting, 2023 (MERL TR2023-091). | Recent accelerated detection work |
 
@@ -23,7 +23,7 @@
 
 **Measuring parallel performance.** Speedup is S(p) = T1/Tp and efficiency is E(p) = S(p)/p. Amdahl's law bounds the speedup by the serial fraction. The Karp-Flatt metric, e = (1/S - 1/p) / (1 - 1/p), estimates that fraction from measured speedups; a constant e points to a fixed serial part and a growing e to growing overhead. The same sources motivate keeping the language effect (Python to C) out of the speedup: T1 is the single-thread C time.
 
-**Accelerated detection.** Recent work on speeding up time-series anomaly discovery concentrates on GPUs and on specific algorithms: [6] approximates pan matrix profiles on GPUs and validates on the UCR Anomaly Archive; its abstract reports no speedup figures and does not name hardware or baseline, so check the full paper.
+**Accelerated detection.** Recent work on speeding up time-series anomaly discovery concentrates on GPUs and on specific algorithms: [6] approximates pan matrix profiles on GPUs and validates on the UCR Anomaly Archive; its abstract reports no speedup figures and does not name hardware or baseline.
 
 ## 3. Positioning
 

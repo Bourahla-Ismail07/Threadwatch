@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.0.1 (2026-12-24)
+- Matrix test updated for the 100k to 500k series; authors of source [4] corrected.
+
 ## v1.0.0 (2026-12-23)
 - First stable release of Threadwatch (D-01 to D-11).
 

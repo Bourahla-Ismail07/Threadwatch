@@ -136,12 +136,13 @@ def test_parse_size_and_auto_threads():
 def test_default_matrix_follows_the_spec():
     cfg = mx.load_config(ROOT / "experiments/matrix.yaml")
     cells = mx.build_cells(cfg, 12)
+    small = {"syn_100k", "syn_250k", "syn_500k"}                                    # sizes added for the crossover question
     keys = [c.key for c in cells]
     assert len(keys) == len(set(keys))                                              # unique cells
     by = lambda **f: [c for c in cells if all(getattr(c, k) == v for k, v in f.items())]
-    assert {c.dataset for c in by(mode="PY-SEQ", detector="mad")} == {"syn_1M"}      # MAD in Python up to 1M
-    assert {c.dataset for c in by(mode="PY-SEQ", detector="zscore")} == {"syn_1M", "syn_2M"}
-    assert {c.dataset for c in by(detector="iforest")} == {"syn_1M", "syn_2M"}       # Isolation Forest up to 2M
+    assert {c.dataset for c in by(mode="PY-SEQ", detector="mad")} == small | {"syn_1M"}      # MAD in Python up to 1M
+    assert {c.dataset for c in by(mode="PY-SEQ", detector="zscore")} == small | {"syn_1M", "syn_2M"}
+    assert {c.dataset for c in by(detector="iforest")} == small | {"syn_1M", "syn_2M"}       # Isolation Forest up to 2M
     assert {c.mode for c in by(detector="iforest")} == {"PY-SEQ", "C-1", "OMP"}      # no MPI for scikit-learn scoring
     assert sorted({c.p for c in by(mode="OMP")}) == [2, 4, 8, 12]
     assert sorted({(c.q, c.p) for c in by(mode="HYB")}) == [(2, 2), (2, 4)]
